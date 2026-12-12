@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto y horario · El Infierno</title>
+  <link rel="stylesheet" href="/static/site.css">
+</head>
+<body class="admin-body">
+  <header class="admin-header"><a class="brand" href="/admin/"><span class="brand-mark" aria-hidden="true">E<span>I</span></span><span class="brand-name">EL INFIERNO<small>ADMINISTRACIÓN</small></span></a></header>
+  <main class="admin-main">
+    <p><a href="/admin/">← Volver al contenido</a></p>
+    <div class="admin-heading"><div><p class="eyebrow">INFORMACIÓN DEL BAR</p><h1>Contacto y horario</h1></div><a class="button button-outline" href="/#visit" target="_blank" rel="noopener">Ver página ↗</a></div>
+    {{if .Saved}}<p class="form-success" role="status">Cambios guardados.</p>{{end}}
+    {{if .Error}}<p class="form-error" role="alert">{{.Error}}</p>{{end}}
+    <form method="post" action="/admin/visit" class="editor-form admin-menu-category">
+      <input type="hidden" name="csrf" value="{{.CSRF}}">
+      <input type="hidden" name="kind" value="contact">
+      <h2 class="editor-subheading">Datos de contacto</h2>
+      <label>Dirección<textarea name="address" rows="2">{{.Contact.Address}}</textarea></label>
+      <div class="form-grid">
+        <label>Teléfono<input name="phone" type="tel" value="{{.Contact.Phone}}"></label>
+        <label>Email<input name="email" type="email" value="{{.Contact.Email}}"></label>
+        <label>Enlace a mapas<input name="map_url" type="url" value="{{.Contact.MapURL}}" placeholder="https://"></label>
+        <label>Instagram<input name="instagram_url" type="url" value="{{.Contact.InstagramURL}}" placeholder="https://"></label>
+        <label>TikTok<input name="tiktok_url" type="url" value="{{.Contact.TiktokURL}}" placeholder="https://"></label>
+      </div>
+      <button class="button button-primary" type="submit">Guardar datos</button>
+    </form>
+    <form method="post" action="/admin/visit" class="editor-form admin-menu-category">
+      <input type="hidden" name="csrf" value="{{.CSRF}}">
+      <input type="hidden" name="kind" value="hours">
+      <h2 class="editor-subheading">Horario semanal</h2>
+      <p>Si la hora de cierre es anterior a la apertura, se entiende que el bar cierra al día siguiente.</p>
+      {{range .Hours}}
+      <fieldset class="hours-row"><legend>{{.NameES}}</legend>
+        <label>Abre<input name="opens_{{.Weekday}}" type="time" value="{{.Opens}}"></label>
+        <label>Cierra<input name="closes_{{.Weekday}}" type="time" value="{{.Closes}}"></label>
+        <label class="checkbox-label"><input name="closed_{{.Weekday}}" type="checkbox" value="1" {{if .Closed}}checked{{end}}> Cerrado</label>
+      </fieldset>
+      {{end}}
+      <button class="button button-primary" type="submit">Guardar horario</button>
+    </form>
+  </main>
+</body>
+</html>

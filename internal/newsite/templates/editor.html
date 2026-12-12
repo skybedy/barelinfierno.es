@@ -1,45 +1,47 @@
 <!doctype html>
-<html lang="cs">
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Úvod · Administrace El Infierno</title>
+  <title>Inicio · Administración El Infierno</title>
   <link rel="stylesheet" href="/static/site.css">
 </head>
 <body class="admin-body">
   <header class="admin-header">
     <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">E<span>I</span></span><span class="brand-name">EL INFIERNO<small>ADMINISTRACE</small></span></a>
-    <form method="post" action="/admin/logout"><input type="hidden" name="csrf" value="{{.CSRF}}"><button type="submit" class="text-button">Odhlásit se</button></form>
+    <form method="post" action="/admin/logout"><input type="hidden" name="csrf" value="{{.CSRF}}"><button type="submit" class="text-button">Salir</button></form>
   </header>
   <main class="admin-main">
-    <div class="admin-heading"><div><p class="eyebrow">OBSAH WEBU</p><h1>Úvodní sekce</h1></div><a class="button button-outline" href="{{if eq .Hero.Lang "en"}}/en/{{else}}/{{end}}" target="_blank" rel="noopener">Otevřít náhled ↗</a></div>
+    <div class="admin-heading"><div><p class="eyebrow">CONTENIDO DEL SITIO</p><h1>Portada</h1></div><a class="button button-outline" href="{{if eq .Hero.Lang "en"}}/en/{{else}}/{{end}}" target="_blank" rel="noopener">Ver página ↗</a></div>
     <nav class="tabs" aria-label="Jazyk obsahu">
       <a href="/admin/?lang=es" {{if eq .Hero.Lang "es"}}aria-current="page"{{end}}>Español</a>
       <a href="/admin/?lang=en" {{if eq .Hero.Lang "en"}}aria-current="page"{{end}}>English</a>
     </nav>
-    {{if .Saved}}<p class="form-success" role="status">Změny byly uloženy.</p>{{end}}
+    {{if .Saved}}<p class="form-success" role="status">Cambios guardados.</p>{{end}}
     {{if .Error}}<p class="form-error" role="alert">{{.Error}}</p>{{end}}
-    <h2 class="editor-subheading">Další sekce</h2>
-    <div class="section-list">{{range .Sections}}<a href="/admin/section/{{.Code}}?lang={{.Lang}}"><span>{{.Title}}</span><small>{{if .Visible}}Zobrazeno{{else}}Skryto{{end}}</small><span aria-hidden="true">→</span></a>{{end}}</div>
-    <h2 class="editor-subheading">Úvod</h2>
+    <h2 class="editor-subheading">Secciones</h2>
+    <div class="section-list">{{range .Sections}}<a href="/admin/section/{{.Code}}?lang={{.Lang}}"><span>{{.Title}}</span><small>{{if .Visible}}Visible{{else}}Oculta{{end}}</small><span aria-hidden="true">→</span></a>{{end}}</div>
+    <p><a class="button button-outline" href="/admin/menu">Editar bebidas y precios →</a></p>
+    <p><a class="button button-outline" href="/admin/visit">Editar contacto y horario →</a></p>
+    <h2 class="editor-subheading">Portada</h2>
     <form method="post" action="/admin/hero" class="editor-form">
       <input type="hidden" name="csrf" value="{{.CSRF}}">
       <input type="hidden" name="lang" value="{{.Hero.Lang}}">
       <input type="hidden" name="version" value="{{.Hero.Version}}">
-      <label>Horní popisek<input name="eyebrow" value="{{.Hero.Eyebrow}}" maxlength="120"></label>
-      <label>Hlavní nadpis<input name="title" value="{{.Hero.Title}}" maxlength="120" required></label>
-      <label>Úvodní text<textarea name="intro" rows="4" maxlength="800" required>{{.Hero.Intro}}</textarea></label>
+      <label>Texto superior<input name="eyebrow" value="{{.Hero.Eyebrow}}" maxlength="120"></label>
+      <label>Título principal<input name="title" value="{{.Hero.Title}}" maxlength="120" required></label>
+      <label>Texto de introducción<textarea name="intro" rows="4" maxlength="800" required>{{.Hero.Intro}}</textarea></label>
       <div class="form-grid">
-        <label>Hlavní tlačítko<input name="primary_text" value="{{.Hero.PrimaryText}}" maxlength="80"></label>
-        <label>Odkaz tlačítka<input name="primary_url" value="{{.Hero.PrimaryURL}}" maxlength="200"></label>
-        <label>Druhé tlačítko<input name="secondary_text" value="{{.Hero.SecondaryText}}" maxlength="80"></label>
-        <label>Odkaz druhého tlačítka<input name="secondary_url" value="{{.Hero.SecondaryURL}}" maxlength="200"></label>
+        <label>Botón principal<input name="primary_text" value="{{.Hero.PrimaryText}}" maxlength="80"></label>
+        <label>Enlace principal<input name="primary_url" value="{{.Hero.PrimaryURL}}" maxlength="200"></label>
+        <label>Segundo botón<input name="secondary_text" value="{{.Hero.SecondaryText}}" maxlength="80"></label>
+        <label>Segundo enlace<input name="secondary_url" value="{{.Hero.SecondaryURL}}" maxlength="200"></label>
       </div>
-      <fieldset><legend>Vyhledávání a sdílení</legend>
-        <label>Titulek stránky<input name="seo_title" value="{{.Hero.SEOTitle}}" maxlength="160" required></label>
-        <label>Popis stránky<textarea name="seo_description" rows="3" maxlength="320">{{.Hero.SEODescription}}</textarea></label>
+      <fieldset><legend>Buscadores y redes</legend>
+        <label>Título de página<input name="seo_title" value="{{.Hero.SEOTitle}}" maxlength="160" required></label>
+        <label>Descripción de página<textarea name="seo_description" rows="3" maxlength="320">{{.Hero.SEODescription}}</textarea></label>
       </fieldset>
-      <button class="button button-primary" type="submit">Uložit změny</button>
+      <button class="button button-primary" type="submit">Guardar cambios</button>
     </form>
   </main>
 </body>

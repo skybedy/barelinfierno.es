@@ -1,32 +1,48 @@
 <!doctype html>
-<html lang="cs">
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Úprava sekce · El Infierno</title>
+  <title>Editar sección · El Infierno</title>
   <link rel="stylesheet" href="/static/site.css">
 </head>
 <body class="admin-body">
   <header class="admin-header"><a class="brand" href="/admin/"><span class="brand-mark" aria-hidden="true">E<span>I</span></span><span class="brand-name">EL INFIERNO<small>ADMINISTRACE</small></span></a></header>
   <main class="admin-main">
-    <p><a href="/admin/?lang={{.Section.Lang}}">← Zpět na obsah</a></p>
-    <div class="admin-heading"><div><p class="eyebrow">OBSAH WEBU</p><h1>{{.Section.Title}}</h1></div><a class="button button-outline" href="{{if eq .Section.Lang "en"}}/en/{{else}}/{{end}}#{{.Section.Code}}" target="_blank" rel="noopener">Otevřít náhled ↗</a></div>
+    <p><a href="/admin/?lang={{.Section.Lang}}">← Volver al contenido</a></p>
+    <div class="admin-heading"><div><p class="eyebrow">CONTENIDO DEL SITIO</p><h1>{{.Section.Title}}</h1></div><a class="button button-outline" href="{{if eq .Section.Lang "en"}}/en/{{else}}/{{end}}#{{.Section.Code}}" target="_blank" rel="noopener">Ver página ↗</a></div>
     <nav class="tabs" aria-label="Jazyk obsahu">
       <a href="/admin/section/{{.Section.Code}}?lang=es" {{if eq .Section.Lang "es"}}aria-current="page"{{end}}>Español</a>
       <a href="/admin/section/{{.Section.Code}}?lang=en" {{if eq .Section.Lang "en"}}aria-current="page"{{end}}>English</a>
     </nav>
-    {{if .Saved}}<p class="form-success" role="status">Změny byly uloženy.</p>{{end}}
+    {{if .Saved}}<p class="form-success" role="status">Cambios guardados.</p>{{end}}
     {{if .Error}}<p class="form-error" role="alert">{{.Error}}</p>{{end}}
     <form method="post" action="/admin/section/{{.Section.Code}}" class="editor-form">
       <input type="hidden" name="csrf" value="{{.CSRF}}">
       <input type="hidden" name="lang" value="{{.Section.Lang}}">
       <input type="hidden" name="version" value="{{.Section.Version}}">
-      <label>Horní popisek<input name="eyebrow" value="{{.Section.Eyebrow}}" maxlength="120"></label>
-      <label>Nadpis<input name="title" value="{{.Section.Title}}" maxlength="160" required></label>
-      <label>Text<textarea name="body" rows="7" maxlength="4000">{{.Section.Body}}</textarea></label>
-      <label class="checkbox-label"><input name="visible" type="checkbox" value="1" {{if .Section.Visible}}checked{{end}}> Zobrazit sekci na webu</label>
-      <button class="button button-primary" type="submit">Uložit změny</button>
+      <label>Texto superior<input name="eyebrow" value="{{.Section.Eyebrow}}" maxlength="120"></label>
+      <label>Título<input name="title" value="{{.Section.Title}}" maxlength="160" required></label>
+      <label>Texto<textarea name="body" rows="7" maxlength="4000">{{.Section.Body}}</textarea></label>
+      <label class="checkbox-label"><input name="visible" type="checkbox" value="1" {{if .Section.Visible}}checked{{end}}> Mostrar sección en la web</label>
+      <button class="button button-primary" type="submit">Guardar cambios</button>
     </form>
+    {{$root := .}}
+    {{if .Features}}<h2 class="editor-subheading">Tarjetas de la sección</h2>{{end}}
+    {{range .Features}}
+    <form method="post" action="/admin/feature/{{.ID}}" class="editor-form admin-menu-category">
+      <input type="hidden" name="csrf" value="{{$root.CSRF}}">
+      <input type="hidden" name="section_code" value="{{.SectionCode}}">
+      <div class="form-grid">
+        <label>Título en español<input name="title_es" value="{{.TitleES}}" required></label>
+        <label>English title<input name="title_en" value="{{.TitleEN}}" required></label>
+        <label>Descripción en español<textarea name="body_es" rows="3">{{.BodyES}}</textarea></label>
+        <label>English description<textarea name="body_en" rows="3">{{.BodyEN}}</textarea></label>
+      </div>
+      <label class="checkbox-label"><input name="visible" type="checkbox" value="1" {{if .Visible}}checked{{end}}> Mostrar tarjeta</label>
+      <button class="button button-outline" type="submit">Guardar tarjeta</button>
+    </form>
+    {{end}}
   </main>
 </body>
 </html>

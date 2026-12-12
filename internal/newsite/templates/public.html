@@ -35,16 +35,50 @@
           {{if .Hero.SecondaryText}}<a class="button button-outline" href="{{.Hero.SecondaryURL}}">{{.Hero.SecondaryText}} <span aria-hidden="true">↗</span></a>{{end}}
         </div>
       </div>
-      <div class="hero-edge" aria-hidden="true"><span>EL INFIERNO</span><span>✦</span><span>28°02′ N</span></div>
     </section>
+    {{$root := .}}
     {{range .Sections}}
     <section class="content-section section-{{.Code}}" id="{{.Code}}" aria-labelledby="heading-{{.Code}}">
       <div class="section-ornament" aria-hidden="true"><span></span><i></i></div>
       <div class="section-copy">
         <p class="eyebrow">{{.Eyebrow}}</p>
         <h2 id="heading-{{.Code}}">{{.Title}}</h2>
-        <p>{{.Body}}</p>
+        {{if .Body}}<p>{{.Body}}</p>{{end}}
       </div>
+      {{if .Features}}<div class="feature-grid">{{range .Features}}
+        <article class="feature-card">
+          <span class="feature-icon" aria-hidden="true">✦</span>
+          <h3>{{.Title}}</h3>
+          <p>{{.Body}}</p>
+        </article>
+      {{end}}</div>{{end}}
+      {{if eq .Code "menu"}}
+      {{if $root.Menu}}<div class="menu-list">
+        {{range $root.Menu}}
+        <div class="menu-category">
+          <h3>{{.Name}}</h3>
+          <div class="menu-grid">{{range .Items}}
+            <article class="menu-entry">
+              <div><h4>{{.Name}}</h4>{{if .Description}}<p>{{.Description}}</p>{{end}}</div>
+              {{if .PriceCents.Valid}}<strong>{{.PriceText}} €</strong>{{end}}
+            </article>
+          {{end}}</div>
+        </div>
+        {{end}}
+      </div>{{end}}
+      {{end}}
+      {{if eq .Code "visit"}}
+      <div class="visit-details">
+        {{if $root.Contact.Address}}<p><span>{{if eq .Lang "es"}}Dirección{{else}}Address{{end}}</span><strong>{{$root.Contact.Address}}</strong></p>{{end}}
+        {{if $root.Contact.Phone}}<p><span>{{if eq .Lang "es"}}Teléfono{{else}}Phone{{end}}</span><a href="tel:{{$root.Contact.Phone}}">{{$root.Contact.Phone}}</a></p>{{end}}
+        {{if $root.Contact.Email}}<p><span>Email</span><a href="mailto:{{$root.Contact.Email}}">{{$root.Contact.Email}}</a></p>{{end}}
+        {{if $root.Contact.MapURL}}<a class="button button-primary" href="{{$root.Contact.MapURL}}" target="_blank" rel="noopener">{{if eq .Lang "es"}}Cómo llegar{{else}}Directions{{end}} ↗</a>{{end}}
+        {{if $root.HoursConfigured}}<div class="hours-list"><h3>{{if eq .Lang "es"}}Horario{{else}}Opening hours{{end}}</h3>
+          {{range $root.Hours}}<p><span>{{if eq $root.Hero.Lang "es"}}{{.NameES}}{{else}}{{.NameEN}}{{end}}</span><strong>{{if .Closed}}{{if eq $root.Hero.Lang "es"}}Cerrado{{else}}Closed{{end}}{{else}}{{.Opens}} – {{.Closes}}{{end}}</strong></p>{{end}}
+        </div>{{end}}
+        <div class="social-links">{{if $root.Contact.InstagramURL}}<a href="{{$root.Contact.InstagramURL}}" target="_blank" rel="noopener">Instagram ↗</a>{{end}}{{if $root.Contact.TiktokURL}}<a href="{{$root.Contact.TiktokURL}}" target="_blank" rel="noopener">TikTok ↗</a>{{end}}</div>
+      </div>
+      {{end}}
     </section>
     {{end}}
   </main>

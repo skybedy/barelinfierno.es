@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carta · Administración El Infierno</title>
+  <link rel="stylesheet" href="/static/site.css">
+</head>
+<body class="admin-body">
+  <header class="admin-header"><a class="brand" href="/admin/"><span class="brand-mark" aria-hidden="true">E<span>I</span></span><span class="brand-name">EL INFIERNO<small>ADMINISTRACIÓN</small></span></a></header>
+  <main class="admin-main">
+    <p><a href="/admin/">← Volver al contenido</a></p>
+    <div class="admin-heading"><div><p class="eyebrow">CONTENIDO DEL SITIO</p><h1>Carta y precios</h1></div><a class="button button-outline" href="/#menu" target="_blank" rel="noopener">Ver página ↗</a></div>
+    {{if .Saved}}<p class="form-success" role="status">Cambios guardados.</p>{{end}}
+    {{if .Error}}<p class="form-error" role="alert">{{.Error}}</p>{{end}}
+    {{$root := .}}
+    {{range .Menu}}
+    <section class="admin-menu-category">
+      <form method="post" action="/admin/menu" class="editor-form">
+        <input type="hidden" name="csrf" value="{{$root.CSRF}}">
+        <input type="hidden" name="kind" value="category">
+        <input type="hidden" name="id" value="{{.ID}}">
+        <div class="form-grid">
+          <label>Nombre en español<input name="name_es" value="{{.NameES}}" required></label>
+          <label>English name<input name="name_en" value="{{.NameEN}}" required></label>
+        </div>
+        <label class="checkbox-label"><input type="checkbox" name="visible" value="1" {{if .Visible}}checked{{end}}> Mostrar categoría</label>
+        <button class="button button-outline" type="submit">Guardar categoría</button>
+      </form>
+      {{range .Items}}
+      <form method="post" action="/admin/menu" class="editor-form admin-menu-item">
+        <input type="hidden" name="csrf" value="{{$root.CSRF}}">
+        <input type="hidden" name="kind" value="item">
+        <input type="hidden" name="id" value="{{.ID}}">
+        <input type="hidden" name="category_id" value="{{.CategoryID}}">
+        <input type="hidden" name="version" value="{{.Version}}">
+        <div class="form-grid">
+          <label>Nombre en español<input name="name_es" value="{{.NameES}}" required></label>
+          <label>English name<input name="name_en" value="{{.NameEN}}"></label>
+          <label>Descripción en español<textarea name="description_es" rows="2">{{.DescriptionES}}</textarea></label>
+          <label>English description<textarea name="description_en" rows="2">{{.DescriptionEN}}</textarea></label>
+        </div>
+        <label>Precio en EUR<input name="price" inputmode="decimal" value="{{.PriceText}}" placeholder="8.50"></label>
+        <label class="checkbox-label"><input type="checkbox" name="visible" value="1" {{if .Visible}}checked{{end}}> Mostrar bebida</label>
+        <button class="button button-outline" type="submit">Guardar bebida</button>
+      </form>
+      {{end}}
+      <form method="post" action="/admin/menu" class="editor-form admin-menu-item">
+        <input type="hidden" name="csrf" value="{{$root.CSRF}}">
+        <input type="hidden" name="kind" value="item">
+        <input type="hidden" name="id" value="0">
+        <input type="hidden" name="category_id" value="{{.ID}}">
+        <input type="hidden" name="version" value="0">
+        <h3>Añadir bebida</h3>
+        <div class="form-grid">
+          <label>Nombre en español<input name="name_es" required></label>
+          <label>English name<input name="name_en"></label>
+          <label>Descripción en español<textarea name="description_es" rows="2"></textarea></label>
+          <label>English description<textarea name="description_en" rows="2"></textarea></label>
+        </div>
+        <label>Precio en EUR<input name="price" inputmode="decimal" placeholder="8.50"></label>
+        <label class="checkbox-label"><input type="checkbox" name="visible" value="1" checked> Mostrar bebida</label>
+        <button class="button button-primary" type="submit">Añadir bebida</button>
+      </form>
+    </section>
+    {{end}}
+    <form method="post" action="/admin/menu" class="editor-form admin-menu-category">
+      <input type="hidden" name="csrf" value="{{.CSRF}}">
+      <input type="hidden" name="kind" value="category">
+      <input type="hidden" name="id" value="0">
+      <h2 class="editor-subheading">Añadir categoría</h2>
+      <div class="form-grid">
+        <label>Nombre en español<input name="name_es" required></label>
+        <label>English name<input name="name_en" required></label>
+      </div>
+      <label class="checkbox-label"><input type="checkbox" name="visible" value="1" checked> Mostrar categoría</label>
+      <button class="button button-primary" type="submit">Añadir categoría</button>
+    </form>
+  </main>
+</body>
+</html>

@@ -3,9 +3,10 @@
 ## Předání mezi relacemi
 
 - **12. 12. 2026.** Uživatel schválil pokračování podle [ARCHITECTURE.md](ARCHITECTURE.md) a [DESIGN_PROPOSAL.md](DESIGN_PROPOSAL.md) a výslovně povolil průběžné místní commity. Výchozí prototyp a dokumentace jsou v commitu `03ce2f8`. A/B/C zůstávají historickým prototypem.
-- **Rozpracováno.** Nová aplikace je v `cmd/elinfierno` a `internal/newsite`. Obsahuje SQLite, nezávislou editaci španělského a anglického úvodu i dalších sekcí, jejich viditelnost, SEO pole, přihlášení správce, ochranu formulářů a lokální Docker Compose. Nabídka s cenami, fotografie, události a provozní údaje čekají na samostatné modely a formuláře. Nová aplikace se nenasazovala.
-- **Kontroly.** `GODEBUG=goindex=0 GOPROXY=off GOSUMDB=off go test ./...` prošlo včetně testů přihlášení, ochrany formuláře, oddělení jazyků, skrytí sekce a detekce současné změny. `docker compose config` prošlo. Nové CSS používá samostatný soubor a nevyžaduje build Tailwindu. Docker build zatím není ověřený.
-- **Další krok.** Zavést nabídku s kategoriemi a cenami, kontakty a otevírací dobu, události a správu médií. Následně propojit fotografie s návrhem. Před publikací ověřit obsah a práva k fotografiím. Ujasnit shishu a rezervace podle skutečné nabídky baru.
+- **Rozpracováno.** Commity `03ce2f8`, `369c659` a `eb5e9b3` obsahují výchozí stav, základ nové aplikace a editovatelné sekce. Uživatel upozornil, že první implementace neobsahovala dostatek obsahu a skladby z referenčních screenshotů. Nyní jsou necommitnuté bohatší ES/EN texty, pět známých názvů nápojů bez cen, tři editovatelné karty o baru, čtyři karty galerie, nabídka, kontakty a týdenní otevírací doba. Práce je v `internal/newsite`. Nová aplikace se nenasazovala.
+- **Kontroly.** `GODEBUG=goindex=0 GOPROXY=off GOSUMDB=off go test ./...` a `git diff --check` prošly po poslední změně. HTML bylo jednorázově vykresleno přes `httptest` a prohlédnuto v desktopovém Chromiu ze souboru v `/tmp`. `docker compose config` a `docker compose build --pull=false` prošly před aktuálními změnami. Běžící testovací obraz je starší. Nové CSS nevyžaduje build Tailwindu.
+- **Provozní stav.** Testovací kontejner Compose běží lokálně na `127.0.0.1:8090`. Zastavení přes `docker compose down -v` zablokoval limit automatického schvalování, takže kontejner i zkušební svazek zatím zůstaly. Příští autorizovaný krok je `docker compose down -v` po obnovení schvalování.
+- **Další krok.** Po obnovení automatického schvalování zastavit testovací kontejner a uložit rozpracované změny do místního commitu. Dle odpovědi uživatele rozhodnout, zda jsou shisha a rezervace jen součástí inspirace, nebo požadovaným obsahem. Zavést skutečnou galerii a správu médií, události, výjimky v otevírací době a otestovat nejnovější Docker obraz. Před publikací ověřit názvy nápojů, obsah a práva k fotografiím.
 - **Podklady.** Originály screenshotů byly zobrazeny v chatu Codexu. V repozitáři je jejich slovní rozbor. Pokud je potřeba prohlédnout originály i v Antigravity, přiložit je tam jako soubory.
 
 ## Architecture review
@@ -20,7 +21,7 @@
 
 - [x] Implement the first end-to-end editable ES/EN section with Go, SQLite and local Compose.
 - [ ] Replace the rejected local A/B/C designs as part of the new site. Preserve relevant documented sources.
-- [ ] Implement drinks, hours, contacts, media and events. Follow the stages in `ARCHITECTURE.md`.
+- [ ] Complete drinks, hours, contacts, media and events. Drinks, weekly hours and contacts have a working model and editor but are awaiting review and commit. Follow the stages in `ARCHITECTURE.md`.
 - [ ] Produce the approved responsive public design and verify language fallbacks, SEO, accessibility and editor usability.
 
 ## Before public release

@@ -10,7 +10,7 @@ GODEBUG=goindex=0 go run ./cmd/elinfierno
 
 Open `http://127.0.0.1:8090/` for Spanish, `/en/` for English. The first editing path is `/admin/`. Create an administrator from a terminal with `GODEBUG=goindex=0 go run ./cmd/elinfierno create-admin editor`. The command prompts for a password and stores an Argon2id hash in `data/elinfierno.db`. To start with Compose, run `docker compose up --build` and create the administrator with `docker compose run --rm app create-admin editor`. The SQLite database is in the named volume.
 
-The new app currently covers the editable hero, SEO text and five editable sections. Section visibility is shared between languages, while each language's text is edited separately. Menu items, current events, media and detailed opening hours are upcoming. The initial text is provisional. The site is bound to loopback in local Go mode and Compose publishes only on loopback. All responses are marked `noindex`. The old private preview remains separate in the root Go command and on the server.
+The new app currently covers the editable hero, SEO text, five editable sections, feature cards, a menu with categories and shared EUR prices, contact details and weekly opening hours. The initial menu shows five names from the earlier source register without prices or ingredient claims. Section visibility is shared between languages, while each language's text is edited separately. Current events, media and date-specific opening exceptions are upcoming. The content is provisional. The site is bound to loopback in local Go mode and Compose publishes only on loopback. All responses are marked `noindex`. The old private preview remains separate in the root Go command and on the server.
 
 ## Legacy design previews
 
