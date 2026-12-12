@@ -1,0 +1,3 @@
+#!/bin/sh
+[ "$RENEWED_LINEAGE" = "/etc/letsencrypt/live/barelinfierno.es" ] || exit 0
+exec /bin/systemctl reload nginx

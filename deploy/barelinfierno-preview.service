@@ -1,0 +1,20 @@
+[Unit]
+Description=Bar El Infierno private design previews
+After=network.target
+
+[Service]
+Type=simple
+User=skybedy
+Group=skybedy
+Environment=ADDR=127.0.0.1:18083
+Environment=PREVIEW_REQUIRE_AUTH=1
+EnvironmentFile=/etc/barelinfierno-preview.env
+ExecStart=/opt/barelinfierno-preview/barelinfierno-preview
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

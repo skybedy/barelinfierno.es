@@ -1,0 +1,136 @@
+{
+  "lang": "es",
+  "switchLabel": "English",
+  "nav": [
+    "Cócteles",
+    "El bar",
+    "Galería",
+    "Cómo llegar"
+  ],
+  "eyebrow": "Los Cristianos · Tenerife · La noche empieza aquí",
+  "heroTitle": "Una noche diferente.",
+  "heroIntro": "Iconos del terror, detalles steampunk y cócteles para alargar la noche. Entra en Bar El Infierno.",
+  "explore": "Ver los cócteles",
+  "directions": "Cómo llegar",
+  "drinksLabel": "Los cócteles",
+  "drinksIntro": "Clásicos con fruta y creaciones originales en un lugar que no se olvida.",
+  "menuCaveat": "Selección basada en las especialidades publicadas por el bar. Consulta la carta completa, los ingredientes y los precios actuales con el equipo.",
+  "categories": [
+    {
+      "title": "Especialidades de la casa",
+      "intro": "Una muestra de sus creaciones más coloridas.",
+      "drinks": [
+        {
+          "name": "Dragon Fruit Piña Colada",
+          "note": "Publicado por el bar"
+        },
+        {
+          "name": "Pink Flamingo",
+          "note": "Publicado por el bar"
+        }
+      ]
+    },
+    {
+      "title": "Cócteles favoritos",
+      "intro": "Nombres conocidos con el carácter inconfundible de El Infierno.",
+      "drinks": [
+        {
+          "name": "Daiquiri de maracuyá",
+          "note": "Publicado por el bar"
+        },
+        {
+          "name": "Mojito",
+          "note": "Publicado por el bar"
+        },
+        {
+          "name": "Piña Colada",
+          "note": "Publicado por el bar"
+        }
+      ]
+    }
+  ],
+  "aboutLabel": "Dentro de El Infierno",
+  "aboutTitle": "Cada rincón cuenta una historia.",
+  "aboutText": "Figuras del cine de terror conviven con engranajes, objetos curiosos y luces de colores. Más allá del espectáculo, es un bar acogedor para disfrutar de las largas noches de Tenerife.",
+  "galleryLabel": "La galería",
+  "galleryIntro": "Descubre el interior, la terraza y los cócteles de cerca.",
+  "photos": [
+    {
+      "url": "/static/images/terrace.webp",
+      "alt": "Terraza y entrada de Bar El Infierno iluminadas con neón",
+      "label": "La terraza"
+    },
+    {
+      "url": "/static/images/interior.webp",
+      "alt": "Clientes entre la decoración steampunk y de terror del bar",
+      "label": "El interior"
+    },
+    {
+      "url": "/static/images/entrance.webp",
+      "alt": "Entrada de neón de Bar El Infierno con dos estatuas steampunk",
+      "label": "La entrada"
+    },
+    {
+      "url": "/static/images/drink-fruit.webp",
+      "alt": "Cóctel decorado con fruta en Bar El Infierno",
+      "label": "Cócteles"
+    },
+    {
+      "url": "/static/images/drink-colada.webp",
+      "alt": "Cóctel con fruta en Bar El Infierno",
+      "label": "Color en cada copa"
+    },
+    {
+      "url": "/static/images/decor.webp",
+      "alt": "Televisores antiguos y figuras de terror dentro del bar",
+      "label": "Los detalles"
+    }
+  ],
+  "contactLabel": "Encuéntranos",
+  "visitTitle": "Ven esta noche.",
+  "addressLabel": "Dirección",
+  "hoursLabel": "Horario",
+  "hours": "Todos los días · 19:00–02:00",
+  "hoursNote": "El horario puede cambiar; consúltalo con el bar antes de venir.",
+  "emailLabel": "Correo",
+  "socialLabel": "Síguenos",
+  "close": "Cerrar imagen",
+  "footer": "Bar El Infierno · Los Cristianos, Tenerife",
+  "previewNote": "Vista previa privada · Derechos de las fotografías pendientes de confirmar",
+  "skip": "Saltar al contenido",
+  "menuOpen": "Abrir menú",
+  "enlarge": "ampliar imagen",
+  "compare": "Comparar diseños",
+  "steampunkAlt": "Engranajes rojos y una figura de terror en Bar El Infierno",
+  "drinkCaption": "BAR EL INFIERNO / CÓCTELES",
+  "scroll": "SIGUE DESCUBRIENDO",
+  "bOpen": "ABIERTO ESTA NOCHE",
+  "bTicker": "CÓCTELES ✳ TERROR ✳ LA NOCHE ✳ STEAMPUNK ✳ CÓCTELES ✳ TERROR ✳ LA NOCHE ✳ STEAMPUNK ✳",
+  "bFruit": "FRUTA FRESCA / ENERGÍA PURA",
+  "bDrinksHeading": "CÓCTELES",
+  "bDrinksAccent": "CON CARÁCTER.",
+  "bAboutHeading": "UNA NOCHE\nFUERA DE LO\n",
+  "bAboutAccent": "NORMAL.",
+  "bGalleryHeading": "VEN A",
+  "bGalleryAccent": "DESCUBRIRLO.",
+  "bContactHeading": "TU NOCHE",
+  "bContactAccent": "EMPIEZA AQUÍ.",
+  "navLabel": "Navegación principal",
+  "homeLabel": "Inicio de Bar El Infierno",
+  "facets": "CÓCTELES · TERROR · STEAMPUNK",
+  "brandSubtitle": "BAR DE CÓCTELES / TENERIFE",
+  "expanded": "Imagen ampliada de la galería",
+  "cHero1": "LA",
+  "cHero2": "NOCHE",
+  "cHero3": "ES TUYA.",
+  "cTerrace": "TERRAZA",
+  "cDetails": "DETALLES",
+  "cTopTag": "BAR DE CÓCTELES / 38650",
+  "loginTitle": "Vista privada",
+  "loginIntro": "Introduce los datos de acceso para ver las tres propuestas de diseño.",
+  "loginUser": "Usuario",
+  "loginPassword": "Contraseña",
+  "loginSubmit": "Abrir vista previa",
+  "loginError": "Los datos no coinciden. Inténtalo de nuevo.",
+  "loginNote": "Revisión privada de diseño para Bar El Infierno."
+}

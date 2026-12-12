@@ -1,0 +1,39 @@
+# Decisions
+
+## 2026-12-12 — Shared project memory for Codex and Antigravity
+
+The root `AGENTS.md` provides common rules. `TODO.md` carries the current handoff so either tool can resume from the same local working tree. The existing startup guide applies to both tools. [Google Antigravity workspace rule discovery](https://antigravity.google/docs/rules/)
+
+## 2026-12-12 — New brief and architecture review
+
+The customer rejected all three visual prototypes. The new brief confirms one responsive bar site, a purpose-built administration, independent Spanish and English content, and Spanish as default. The current task is architecture review. [ARCHITECTURE.md](ARCHITECTURE.md) records the technology, data, publishing and operations proposals plus open choices. They await user approval. Existing implementation decisions below are historical.
+
+## Legacy prototype decisions
+
+## 2026-12-11 — One server, three isolated presentations
+
+Shared Go handlers, JSON content and WebP assets feed separate A/B/C templates and CSS scopes (`.a-page`, `.b-page`). This makes owner selection and removal of the unused design straightforward.
+
+## 2026-12-11 — Local-only preview by default
+
+The local server listens on `127.0.0.1:8080`, and HTML responses carry `noindex`. By explicit user authorization, a password-protected private customer preview is deployed through Nginx and Certbot HTTPS. An open public release still requires rights and content clearance.
+
+## 2026-12-11 — Editorial menu without speculative details
+
+Only cocktail names visible in the official site's indexed page are listed. Descriptions, prices and exact drink-to-photo matches are omitted until the owner supplies a current menu. The drinks remain readable as HTML on mobile.
+
+## 2026-12-11 — Local WebP photo derivatives
+
+Seven authentic photos from the My Guide Tenerife listing are stored locally for private review and optimized as WebP. This removes hotlinking at runtime. Their rights status is recorded in `SOURCES.md` and must be resolved before release.
+
+## 2026-12-11 — Text-only brand proposals
+
+The actual logo was not obtainable from a directly verified owner source. The two templates use different typographic treatments of the bar name as design proposals.
+
+## 2026-12-11 — Third design and private HTTPS customer preview
+
+Variant C uses an editorial light palette, a vertical navigation rail and checkerboard motif drawn from the actual terrace floor. All three designs share content and images. The VPS serves them at distinct `/preview/a`, `/preview/b` and `/preview/c` paths behind authentication. Certbot manages the domain certificate, and a deploy hook reloads Nginx after renewal. Passwords and private keys remain outside Git.
+
+## 2026-12-12 — Form login for in-app browsers
+
+Facebook opening the shared links returned a raw 401 from Nginx Basic Auth. The preview now redirects unauthenticated visitors to an EN/ES Go login form. A signed, secure, HTTP-only, 24-hour cookie grants access to the three previews and photos. Nginx still handles HTTPS and `noindex`; the form credentials and signing key stay in a root-owned server environment file. The deployment service requires auth configuration, preventing an accidental unprotected start. A Facebook-style user agent now reaches the login page with HTTP 200.

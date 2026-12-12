@@ -1,0 +1,9 @@
+# Project instructions
+
+These rules apply in Codex and Google Antigravity. At the start of each session, read `PROJECT_CONTEXT.md`, `TODO.md`, `DECISIONS.md` and `SOURCES.md`, and check `git status --short --branch`. Review `ARCHITECTURE.md` before work on the new site and `DESIGN_PROPOSAL.md` before visual work. Use the handoff in `TODO.md` to resume work within the scope authorized by the user. Preserve existing work.
+
+Before substantial edits, briefly state the approach. Run `GODEBUG=goindex=0 go test ./...` and `npm run css:build` when relevant, then inspect the diff. This Go setting is needed only for the current machine's broken package index. Update project memory after meaningful work, mark unverified claims clearly, and summarize changes, checks and remaining issues. Keep Spanish and English content separate and editable. Spanish is the default for the new site. For work on the legacy previews, preserve the shared Go and content architecture and keep the variants separable through their templates and CSS.
+
+Refresh the `Předání mezi relacemi` section at the top of `TODO.md` after each coherent work step and before a planned handoff. Record what is done, where unfinished work lives, the checks run and their results, the next authorized action and any blockers or pending approvals. Put lasting context in `PROJECT_CONTEXT.md` and decisions in `DECISIONS.md`. Keep credentials and session tokens outside the documentation. See `START_NEW_CODEX_CHAT.md` for the shared startup prompt.
+
+Do not commit, push or deploy without explicit user consent. Photos in `static/images` are for private design review; rights are not yet cleared. A password-protected private customer preview was explicitly authorized and deployed on 2026-12-11. Do not remove its authentication or publish these previews openly. Do not present the typographic wordmarks as the owner's confirmed logo.

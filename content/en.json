@@ -1,0 +1,136 @@
+{
+  "lang": "en",
+  "switchLabel": "Español",
+  "nav": [
+    "Drinks",
+    "The bar",
+    "Gallery",
+    "Find us"
+  ],
+  "eyebrow": "Los Cristianos · Tenerife · Since the night began",
+  "heroTitle": "A different kind of night.",
+  "heroIntro": "Horror icons, steampunk details and cocktails worth staying out for. Step inside Bar El Infierno.",
+  "explore": "Explore the drinks",
+  "directions": "Get directions",
+  "drinksLabel": "The drinks",
+  "drinksIntro": "Fruit forward favourites and playful house creations, served in a setting you won't forget.",
+  "menuCaveat": "Selection shown from the bar's published highlights. Ask the team for today's full menu, ingredients and prices.",
+  "categories": [
+    {
+      "title": "House highlights",
+      "intro": "A glimpse of the bar's more colourful creations.",
+      "drinks": [
+        {
+          "name": "Dragon Fruit Piña Colada",
+          "note": "Featured by the bar"
+        },
+        {
+          "name": "Pink Flamingo",
+          "note": "Featured by the bar"
+        }
+      ]
+    },
+    {
+      "title": "Cocktail favourites",
+      "intro": "Familiar names with El Infierno's unmistakable flair.",
+      "drinks": [
+        {
+          "name": "Passion Fruit Daiquiri",
+          "note": "Featured by the bar"
+        },
+        {
+          "name": "Mojito",
+          "note": "Featured by the bar"
+        },
+        {
+          "name": "Piña Colada",
+          "note": "Featured by the bar"
+        }
+      ]
+    }
+  ],
+  "aboutLabel": "Inside El Infierno",
+  "aboutTitle": "Every corner has a story.",
+  "aboutText": "Horror film figures meet mechanical details, found objects and coloured light. Beyond the spectacle, this is a welcoming neighbourhood cocktail bar for long Tenerife evenings.",
+  "galleryLabel": "The gallery",
+  "galleryIntro": "Look closer at the space, the terrace and the cocktails.",
+  "photos": [
+    {
+      "url": "/static/images/terrace.webp",
+      "alt": "Neon-lit terrace and entrance of Bar El Infierno",
+      "label": "The terrace"
+    },
+    {
+      "url": "/static/images/interior.webp",
+      "alt": "Guests seated among the bar's steampunk and horror decorations",
+      "label": "Inside the bar"
+    },
+    {
+      "url": "/static/images/entrance.webp",
+      "alt": "Neon entrance of Bar El Infierno with two steampunk statues",
+      "label": "The entrance"
+    },
+    {
+      "url": "/static/images/drink-fruit.webp",
+      "alt": "Fruit-garnished cocktail at Bar El Infierno",
+      "label": "Cocktails"
+    },
+    {
+      "url": "/static/images/drink-colada.webp",
+      "alt": "Cocktail with fruit garnish in Bar El Infierno",
+      "label": "Colour in every glass"
+    },
+    {
+      "url": "/static/images/decor.webp",
+      "alt": "Vintage televisions and horror figures inside the bar",
+      "label": "The details"
+    }
+  ],
+  "contactLabel": "Find us",
+  "visitTitle": "Come by tonight.",
+  "addressLabel": "Address",
+  "hoursLabel": "Opening hours",
+  "hours": "Daily · 19:00–02:00",
+  "hoursNote": "Hours may change; check with the bar before visiting.",
+  "emailLabel": "Email",
+  "socialLabel": "Follow",
+  "close": "Close image",
+  "footer": "Bar El Infierno · Los Cristianos, Tenerife",
+  "previewNote": "Private design preview · Photography rights pending confirmation",
+  "skip": "Skip to content",
+  "menuOpen": "Open menu",
+  "enlarge": "enlarge image",
+  "compare": "Compare designs",
+  "steampunkAlt": "Red-lit gears and a horror figure in Bar El Infierno",
+  "drinkCaption": "BAR EL INFIERNO / COCKTAILS",
+  "scroll": "SCROLL TO EXPLORE",
+  "bOpen": "OPEN TONIGHT",
+  "bTicker": "COCKTAILS ✳ HORROR ✳ AFTER DARK ✳ STEAMPUNK ✳ COCKTAILS ✳ HORROR ✳ AFTER DARK ✳ STEAMPUNK ✳",
+  "bFruit": "FRESH FRUIT / BIG ENERGY",
+  "bDrinksHeading": "DRINKS",
+  "bDrinksAccent": "WITH A TWIST.",
+  "bAboutHeading": "NOT YOUR\nUSUAL\n",
+  "bAboutAccent": "NIGHT OUT.",
+  "bGalleryHeading": "SEE IT",
+  "bGalleryAccent": "FOR YOURSELF.",
+  "bContactHeading": "YOUR NIGHT",
+  "bContactAccent": "STARTS HERE.",
+  "navLabel": "Main navigation",
+  "homeLabel": "Bar El Infierno home",
+  "facets": "COCKTAILS · HORROR · STEAMPUNK",
+  "brandSubtitle": "COCKTAIL BAR / TENERIFE",
+  "expanded": "Expanded gallery image",
+  "cHero1": "THE",
+  "cHero2": "NIGHT",
+  "cHero3": "IS YOURS.",
+  "cTerrace": "TERRACE",
+  "cDetails": "DETAILS",
+  "cTopTag": "COCKTAIL BAR / 38650",
+  "loginTitle": "Private preview",
+  "loginIntro": "Enter the preview login to view the three design directions.",
+  "loginUser": "Username",
+  "loginPassword": "Password",
+  "loginSubmit": "Open preview",
+  "loginError": "Those details do not match. Please try again.",
+  "loginNote": "A private design review for Bar El Infierno."
+}
