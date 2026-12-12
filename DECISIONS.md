@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-12 — Obsah inspirovaný screenshoty
+
+Po upozornění uživatele byl doplněn obsah odpovídající bohatosti referenční stránky. Úvod, představení baru, karty atmosféry a nápojový lístek používají původní ES/EN texty pro El Infierno. Pět názvů nápojů pochází z dřívějšího seznamu v `SOURCES.md`; ceny a složení zůstávají prázdné. Karty a texty se editují v administraci. Shisha, rezervace a konkrétní filmové postavy čekají na potvrzení, zda patří do skutečné nabídky baru.
+
 ## 2026-12-12 — Implementace a místní commity povoleny
 
 Uživatel schválil pokračování podle návrhu architektury a vizuálního návrhu a výslovně požádal o průběžné commity pro předání do Antigravity. První commit `03ce2f8` uchovává historické náhledy a projektovou paměť. Nový web vzniká souběžně v `cmd/elinfierno` a `internal/newsite`; jeho první průchod propojuje SQLite, ES/EN úvod, SEO a zabezpečený formulář. Samostatný proces ponechává nasazený zákaznický náhled bez provozní změny.
