@@ -1,6 +1,6 @@
 # Vizuální návrh Bar El Infierno
 
-**Stav k 12. 12. 2026** · Návrh k posouzení
+**Stav k 12. 12. 2026** · Pracovní směr schválen uživatelem pro implementaci
 
 Všech devět dodaných záběrů Nocturne se zobrazilo a tvoří souvislý průchod desktopovou stránkou. Mobilní verze mezi podklady není. Návrh pro mobil proto vychází z potřeb návštěvníka baru a z priorit v zadání.
 

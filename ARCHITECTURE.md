@@ -1,6 +1,6 @@
 # Návrh architektury webu Bar El Infierno
 
-**Stav:** K posouzení · 12. 12. 2026
+**Stav:** Pracovní směr schválen uživatelem pro implementaci · 12. 12. 2026
 **Doména:** `barelinfierno.es`
 
 ## 1. Zadání a výchozí stav

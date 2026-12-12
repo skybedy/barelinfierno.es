@@ -1,6 +1,16 @@
 # Bar El Infierno
 
-The customer rejected the three initial designs. See [ARCHITECTURE.md](ARCHITECTURE.md) for the new bilingual site and administration proposal under review. The instructions below describe the legacy preview still present in the workspace.
+The new bilingual Go and SQLite application is being built in `cmd/elinfierno` and `internal/newsite`. See [ARCHITECTURE.md](ARCHITECTURE.md) and [DESIGN_PROPOSAL.md](DESIGN_PROPOSAL.md). The old A/B/C preview is preserved below for historical reference.
+
+## New site in progress
+
+```sh
+GODEBUG=goindex=0 go run ./cmd/elinfierno
+```
+
+Open `http://127.0.0.1:8090/` for Spanish, `/en/` for English. The first editing path is `/admin/`. Create an administrator from a terminal with `GODEBUG=goindex=0 go run ./cmd/elinfierno create-admin editor`. The command prompts for a password and stores an Argon2id hash in `data/elinfierno.db`. To start with Compose, run `docker compose up --build` and create the administrator with `docker compose run --rm app create-admin editor`. The SQLite database is in the named volume.
+
+The new app currently covers the editable hero and its SEO text. The content is provisional. The site is bound to loopback in local Go mode and Compose publishes only on loopback. All responses are marked `noindex`. The old private preview remains separate in the root Go command and on the server.
 
 ## Legacy design previews
 

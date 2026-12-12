@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administración · El Infierno</title>
+  <link rel="stylesheet" href="/static/site.css">
+</head>
+<body class="admin-body">
+  <main class="login-panel">
+    <p class="eyebrow">EL INFIERNO</p>
+    <h1>Administración</h1>
+    {{if .Error}}<p class="form-error" role="alert">{{.Error}}</p>{{end}}
+    <form method="post" action="/admin/login">
+      <label>Uživatel <input name="username" autocomplete="username" required></label>
+      <label>Heslo <input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="button button-primary" type="submit">Přihlásit se</button>
+    </form>
+  </main>
+</body>
+</html>

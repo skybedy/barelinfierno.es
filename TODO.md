@@ -2,23 +2,23 @@
 
 ## Předání mezi relacemi
 
-- **12. 12. 2026.** Nový web je ve fázi návrhu. [ARCHITECTURE.md](ARCHITECTURE.md) čeká na posouzení. [DESIGN_PROPOSAL.md](DESIGN_PROPOSAL.md) obsahuje rozbor devíti dodaných desktopových screenshotů a navrženou kompozici El Infierno. A/B/C jsou odmítnuté historické prototypy.
-- **Rozpracováno.** Čeká se na zpětnou vazbu k architektuře a vizuálnímu směru. Aplikační implementace nového webu nezačala.
-- **Kontroly.** Byl zkontrolován pracovní strom. Větev `main` zatím nemá první commit a soubory jsou místní. Změny v této relaci jsou dokumentační. Testy aplikace se nespouštěly.
-- **Další krok.** Zapracovat připomínky k návrhu a potvrdit rozsah první verze, zejména shishu a případné rezervace. Pokračovat do implementace po schválení.
+- **12. 12. 2026.** Uživatel schválil pokračování podle [ARCHITECTURE.md](ARCHITECTURE.md) a [DESIGN_PROPOSAL.md](DESIGN_PROPOSAL.md) a výslovně povolil průběžné místní commity. Výchozí prototyp a dokumentace jsou v commitu `03ce2f8`. A/B/C zůstávají historickým prototypem.
+- **Rozpracováno.** První etapa nové aplikace je v `cmd/elinfierno` a `internal/newsite`. Obsahuje SQLite, nezávislou editaci španělského a anglického úvodu, SEO pole, přihlášení správce, ochranu formuláře a lokální Docker Compose. Ostatní sekce a administrační formuláře čekají na implementaci. Nová aplikace se nenasazovala.
+- **Kontroly.** `GODEBUG=goindex=0 GOPROXY=off GOSUMDB=off go test ./...` prošlo včetně testu přihlášení, ochrany formuláře a nezávislosti jazyků. Nové CSS používá samostatný soubor a nevyžaduje build Tailwindu. Docker build zatím není ověřený.
+- **Další krok.** Dokončit veřejné sekce a jejich editaci, rozpis, ceny, události a média. Před publikací ověřit obsah a práva k fotografiím. Ujasnit shishu a rezervace podle skutečné nabídky baru.
 - **Podklady.** Originály screenshotů byly zobrazeny v chatu Codexu. V repozitáři je jejich slovní rozbor. Pokud je potřeba prohlédnout originály i v Antigravity, přiložit je tam jako soubory.
 
 ## Architecture review
 
 - [x] Inspect the existing repository and prepare [the architecture proposal](ARCHITECTURE.md).
-- [ ] Review the proposal with the user and resolve the choices needed to start implementation.
+- [x] User authorized implementation based on the architecture and visual proposal.
 - [x] Review all nine supplied reference screenshots and document the proposed visual direction in [DESIGN_PROPOSAL.md](DESIGN_PROPOSAL.md).
-- [ ] Review the visual proposal with the user and confirm the public section order and primary action.
+- [x] User authorized the visual proposal as a working direction.
 - [ ] Obtain the customer's logo, authoritative copy, drinks and prices, current hours, contact details and photo permissions.
 
 ## After architecture approval
 
-- [ ] Implement the first end-to-end editable ES/EN section with Go, SQLite and local Compose.
+- [x] Implement the first end-to-end editable ES/EN section with Go, SQLite and local Compose.
 - [ ] Replace the rejected local A/B/C designs as part of the new site. Preserve relevant documented sources.
 - [ ] Implement drinks, hours, contacts, media and events. Follow the stages in `ARCHITECTURE.md`.
 - [ ] Produce the approved responsive public design and verify language fallbacks, SEO, accessibility and editor usability.

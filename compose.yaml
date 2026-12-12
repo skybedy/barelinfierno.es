@@ -1,0 +1,11 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:8090:8090"
+    volumes:
+      - site_data:/data
+    restart: unless-stopped
+
+volumes:
+  site_data:

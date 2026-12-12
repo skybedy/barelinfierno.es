@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-12 — Implementace a místní commity povoleny
+
+Uživatel schválil pokračování podle návrhu architektury a vizuálního návrhu a výslovně požádal o průběžné commity pro předání do Antigravity. První commit `03ce2f8` uchovává historické náhledy a projektovou paměť. Nový web vzniká souběžně v `cmd/elinfierno` a `internal/newsite`; jeho první průchod propojuje SQLite, ES/EN úvod, SEO a zabezpečený formulář. Samostatný proces ponechává nasazený zákaznický náhled bez provozní změny.
+
 ## 2026-12-12 — Shared project memory for Codex and Antigravity
 
 The root `AGENTS.md` provides common rules. `TODO.md` carries the current handoff so either tool can resume from the same local working tree. The existing startup guide applies to both tools. [Google Antigravity workspace rule discovery](https://antigravity.google/docs/rules/)
