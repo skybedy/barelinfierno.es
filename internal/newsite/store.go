@@ -35,6 +35,16 @@ type Hero struct {
 	Version        int
 }
 
+type Section struct {
+	Code    string
+	Lang    string
+	Eyebrow string
+	Title   string
+	Body    string
+	Visible bool
+	Version int
+}
+
 const schema = `
 PRAGMA foreign_keys = ON;
 CREATE TABLE IF NOT EXISTS admin_users (
@@ -61,6 +71,20 @@ CREATE TABLE IF NOT EXISTS hero_translations (
   seo_description TEXT NOT NULL,
   version INTEGER NOT NULL DEFAULT 1
 );
+CREATE TABLE IF NOT EXISTS sections (
+  code TEXT PRIMARY KEY,
+  position INTEGER NOT NULL,
+  visible INTEGER NOT NULL DEFAULT 1
+);
+CREATE TABLE IF NOT EXISTS section_translations (
+  code TEXT NOT NULL REFERENCES sections(code) ON DELETE CASCADE,
+  lang TEXT NOT NULL CHECK(lang IN ('es', 'en')),
+  eyebrow TEXT NOT NULL DEFAULT '',
+  title TEXT NOT NULL,
+  body TEXT NOT NULL DEFAULT '',
+  version INTEGER NOT NULL DEFAULT 1,
+  PRIMARY KEY(code, lang)
+);
 `
 
 func Open(path string) (*App, error) {
@@ -77,7 +101,7 @@ func Open(path string) (*App, error) {
 		return nil, err
 	}
 	seed := []Hero{
-		{Lang: "es", Eyebrow: "LOS CRISTIANOS · TENERIFE", Title: "EL INFIERNO", Intro: "Una noche diferente en el corazón de Los Cristianos.", PrimaryText: "Ver la carta", PrimaryURL: "#carta", SecondaryText: "Cómo llegar", SecondaryURL: "#visita", SEOTitle: "Bar El Infierno | Los Cristianos", SEODescription: "Bar El Infierno en Los Cristianos, Tenerife."},
+		{Lang: "es", Eyebrow: "LOS CRISTIANOS · TENERIFE", Title: "EL INFIERNO", Intro: "Una noche diferente en el corazón de Los Cristianos.", PrimaryText: "Ver la carta", PrimaryURL: "#menu", SecondaryText: "Cómo llegar", SecondaryURL: "#visit", SEOTitle: "Bar El Infierno | Los Cristianos", SEODescription: "Bar El Infierno en Los Cristianos, Tenerife."},
 		{Lang: "en", Eyebrow: "LOS CRISTIANOS · TENERIFE", Title: "EL INFIERNO", Intro: "A different night in the heart of Los Cristianos.", PrimaryText: "Explore the menu", PrimaryURL: "#menu", SecondaryText: "Find us", SecondaryURL: "#visit", SEOTitle: "Bar El Infierno | Los Cristianos", SEODescription: "Bar El Infierno in Los Cristianos, Tenerife."},
 	}
 	for _, h := range seed {
@@ -88,6 +112,31 @@ func Open(path string) (*App, error) {
 		if err != nil {
 			db.Close()
 			return nil, err
+		}
+	}
+	type sectionSeed struct {
+		code, esEyebrow, esTitle, esBody, enEyebrow, enTitle, enBody string
+	}
+	sections := []sectionSeed{
+		{"story", "EL BAR", "Una noche en El Infierno", "Un lugar para descubrir el ambiente de El Infierno en Los Cristianos.", "THE BAR", "A night at El Infierno", "Discover the atmosphere of El Infierno in Los Cristianos."},
+		{"menu", "LA CARTA", "Bebidas para la noche", "La carta completa y los precios se están preparando.", "THE MENU", "Drinks for the night", "The full menu and prices are being prepared."},
+		{"gallery", "EL AMBIENTE", "Entre sombras y luces", "Pronto habrá fotografías del bar.", "THE ATMOSPHERE", "Between shadow and light", "Photos of the bar are coming soon."},
+		{"events", "EN EL BAR", "Próximos eventos", "Consulta aquí las próximas novedades.", "AT THE BAR", "Upcoming events", "Find upcoming news here."},
+		{"visit", "VEN A VERNOS", "Encuentra El Infierno", "Los Cristianos, Tenerife.", "VISIT US", "Find El Infierno", "Los Cristianos, Tenerife."},
+	}
+	for position, s := range sections {
+		if _, err := db.Exec("INSERT OR IGNORE INTO sections(code, position) VALUES(?, ?)", s.code, position); err != nil {
+			db.Close()
+			return nil, err
+		}
+		for _, x := range []struct{ lang, eyebrow, title, body string }{
+			{"es", s.esEyebrow, s.esTitle, s.esBody},
+			{"en", s.enEyebrow, s.enTitle, s.enBody},
+		} {
+			if _, err := db.Exec("INSERT OR IGNORE INTO section_translations(code, lang, eyebrow, title, body) VALUES(?, ?, ?, ?, ?)", s.code, x.lang, x.eyebrow, x.title, x.body); err != nil {
+				db.Close()
+				return nil, err
+			}
 		}
 	}
 	return &App{db: db}, nil
@@ -129,6 +178,69 @@ func (a *App) SaveHero(h Hero) error {
 
 func safeLocalURL(s string) bool {
 	return strings.HasPrefix(s, "#") && len(s) > 1 || strings.HasPrefix(s, "/") && !strings.HasPrefix(s, "//")
+}
+
+func (a *App) Sections(lang string, includeHidden bool) ([]Section, error) {
+	query := `SELECT s.code, t.lang, t.eyebrow, t.title, t.body, s.visible, t.version
+		FROM sections s JOIN section_translations t ON t.code=s.code
+		WHERE t.lang=?`
+	if !includeHidden {
+		query += " AND s.visible=1"
+	}
+	query += " ORDER BY s.position"
+	rows, err := a.db.Query(query, lang)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var sections []Section
+	for rows.Next() {
+		var s Section
+		if err := rows.Scan(&s.Code, &s.Lang, &s.Eyebrow, &s.Title, &s.Body, &s.Visible, &s.Version); err != nil {
+			return nil, err
+		}
+		sections = append(sections, s)
+	}
+	return sections, rows.Err()
+}
+
+func (a *App) Section(code, lang string) (Section, error) {
+	var s Section
+	err := a.db.QueryRow(`SELECT s.code, t.lang, t.eyebrow, t.title, t.body, s.visible, t.version
+		FROM sections s JOIN section_translations t ON t.code=s.code WHERE s.code=? AND t.lang=?`, code, lang).
+		Scan(&s.Code, &s.Lang, &s.Eyebrow, &s.Title, &s.Body, &s.Visible, &s.Version)
+	return s, err
+}
+
+func (a *App) SaveSection(s Section) error {
+	if s.Lang != "es" && s.Lang != "en" {
+		return errors.New("invalid language")
+	}
+	if strings.TrimSpace(s.Title) == "" {
+		return errors.New("section title is required")
+	}
+	tx, err := a.db.Begin()
+	if err != nil {
+		return err
+	}
+	defer tx.Rollback()
+	result, err := tx.Exec(`UPDATE section_translations SET eyebrow=?, title=?, body=?, version=version+1
+		WHERE code=? AND lang=? AND version=?`, s.Eyebrow, s.Title, s.Body, s.Code, s.Lang, s.Version)
+	if err != nil {
+		return err
+	}
+	count, err := result.RowsAffected()
+	if err != nil {
+		return err
+	}
+	if count != 1 {
+		return errors.New("content changed in another session; reload before saving")
+	}
+	_, err = tx.Exec("UPDATE sections SET visible=? WHERE code=?", s.Visible, s.Code)
+	if err != nil {
+		return err
+	}
+	return tx.Commit()
 }
 
 func (a *App) CreateAdmin(username string) error {

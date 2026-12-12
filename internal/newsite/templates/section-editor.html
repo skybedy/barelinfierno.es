@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Úprava sekce · El Infierno</title>
+  <link rel="stylesheet" href="/static/site.css">
+</head>
+<body class="admin-body">
+  <header class="admin-header"><a class="brand" href="/admin/"><span class="brand-mark" aria-hidden="true">E<span>I</span></span><span class="brand-name">EL INFIERNO<small>ADMINISTRACE</small></span></a></header>
+  <main class="admin-main">
+    <p><a href="/admin/?lang={{.Section.Lang}}">← Zpět na obsah</a></p>
+    <div class="admin-heading"><div><p class="eyebrow">OBSAH WEBU</p><h1>{{.Section.Title}}</h1></div><a class="button button-outline" href="{{if eq .Section.Lang "en"}}/en/{{else}}/{{end}}#{{.Section.Code}}" target="_blank" rel="noopener">Otevřít náhled ↗</a></div>
+    <nav class="tabs" aria-label="Jazyk obsahu">
+      <a href="/admin/section/{{.Section.Code}}?lang=es" {{if eq .Section.Lang "es"}}aria-current="page"{{end}}>Español</a>
+      <a href="/admin/section/{{.Section.Code}}?lang=en" {{if eq .Section.Lang "en"}}aria-current="page"{{end}}>English</a>
+    </nav>
+    {{if .Saved}}<p class="form-success" role="status">Změny byly uloženy.</p>{{end}}
+    {{if .Error}}<p class="form-error" role="alert">{{.Error}}</p>{{end}}
+    <form method="post" action="/admin/section/{{.Section.Code}}" class="editor-form">
+      <input type="hidden" name="csrf" value="{{.CSRF}}">
+      <input type="hidden" name="lang" value="{{.Section.Lang}}">
+      <input type="hidden" name="version" value="{{.Section.Version}}">
+      <label>Horní popisek<input name="eyebrow" value="{{.Section.Eyebrow}}" maxlength="120"></label>
+      <label>Nadpis<input name="title" value="{{.Section.Title}}" maxlength="160" required></label>
+      <label>Text<textarea name="body" rows="7" maxlength="4000">{{.Section.Body}}</textarea></label>
+      <label class="checkbox-label"><input name="visible" type="checkbox" value="1" {{if .Section.Visible}}checked{{end}}> Zobrazit sekci na webu</label>
+      <button class="button button-primary" type="submit">Uložit změny</button>
+    </form>
+  </main>
+</body>
+</html>

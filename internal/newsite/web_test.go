@@ -89,3 +89,41 @@ func TestEditableHeroKeepsLanguagesIndependent(t *testing.T) {
 		t.Fatalf("missing CSRF token status %d", result.Code)
 	}
 }
+
+func TestSectionVisibilityAndTranslations(t *testing.T) {
+	app, err := Open(filepath.Join(t.TempDir(), "site.db"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer app.Close()
+	es, err := app.Section("story", "es")
+	if err != nil {
+		t.Fatal(err)
+	}
+	en, err := app.Section("story", "en")
+	if err != nil {
+		t.Fatal(err)
+	}
+	es.Title = "Historia del bar"
+	es.Visible = false
+	if err := app.SaveSection(es); err != nil {
+		t.Fatal(err)
+	}
+	if err := app.SaveSection(es); err == nil {
+		t.Fatal("stale edit unexpectedly succeeded")
+	}
+	updatedES, _ := app.Section("story", "es")
+	updatedEN, _ := app.Section("story", "en")
+	if updatedES.Title != "Historia del bar" || updatedEN.Title != en.Title || updatedEN.Visible {
+		t.Fatalf("unexpected section state: es=%+v en=%+v", updatedES, updatedEN)
+	}
+	visible, err := app.Sections("es", false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, s := range visible {
+		if s.Code == "story" {
+			t.Fatal("hidden section appeared in public list")
+		}
+	}
+}

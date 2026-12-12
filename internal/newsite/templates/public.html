@@ -16,7 +16,9 @@
       <span class="brand-name">EL INFIERNO<small>LOS CRISTIANOS · TENERIFE</small></span>
     </a>
     <nav aria-label="{{if eq .Hero.Lang "es"}}Navegación{{else}}Navigation{{end}}">
-      <a href="{{.HomeURL}}">{{if eq .Hero.Lang "es"}}Inicio{{else}}Home{{end}}</a>
+      <a href="#story">{{if eq .Hero.Lang "es"}}El bar{{else}}The bar{{end}}</a>
+      <a href="#menu">{{if eq .Hero.Lang "es"}}La carta{{else}}Menu{{end}}</a>
+      <a href="#visit">{{if eq .Hero.Lang "es"}}Visítanos{{else}}Visit us{{end}}</a>
     </nav>
     <a class="language" href="{{.OtherURL}}" hreflang="{{if eq .Hero.Lang "es"}}en{{else}}es{{end}}">{{if eq .Hero.Lang "es"}}EN{{else}}ES{{end}}</a>
   </header>
@@ -35,6 +37,17 @@
       </div>
       <div class="hero-edge" aria-hidden="true"><span>EL INFIERNO</span><span>✦</span><span>28°02′ N</span></div>
     </section>
+    {{range .Sections}}
+    <section class="content-section section-{{.Code}}" id="{{.Code}}" aria-labelledby="heading-{{.Code}}">
+      <div class="section-ornament" aria-hidden="true"><span></span><i></i></div>
+      <div class="section-copy">
+        <p class="eyebrow">{{.Eyebrow}}</p>
+        <h2 id="heading-{{.Code}}">{{.Title}}</h2>
+        <p>{{.Body}}</p>
+      </div>
+    </section>
+    {{end}}
   </main>
+  <footer class="site-footer"><span>EL INFIERNO</span><span>LOS CRISTIANOS · TENERIFE</span></footer>
 </body>
 </html>

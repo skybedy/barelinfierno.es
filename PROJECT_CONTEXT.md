@@ -2,7 +2,7 @@
 
 Bar El Infierno is a horror and steampunk themed cocktail bar at Calle El Coronel 8, Los Cristianos, Tenerife. The new goal is a responsive public site with a purpose-built editor for the bar. Spanish is the default language and English is edited independently. The user authorized implementation according to [ARCHITECTURE.md](ARCHITECTURE.md) and [DESIGN_PROPOSAL.md](DESIGN_PROPOSAL.md). The design proposal draws on the nine Nocturne screenshots supplied by the user. Business details and copy remain provisional.
 
-The new application is in `cmd/elinfierno` and `internal/newsite`. Its first slice serves Spanish and English hero content from SQLite and provides an authenticated editing form with basic SEO fields. It is local and marked `noindex`. The legacy app still lives at the root and remains deployed as the previously authorized protected preview. See [README.md](README.md) for running the new app.
+The new application is in `cmd/elinfierno` and `internal/newsite`. It serves Spanish and English hero and section content from SQLite, with authenticated editing forms, visibility controls and basic SEO fields. It is local and marked `noindex`. The legacy app still lives at the root and remains deployed as the previously authorized protected preview. See [README.md](README.md) for running the new app.
 
 Codex and Antigravity share the local project memory. See [TODO.md](TODO.md) for the current handoff and [START_NEW_CODEX_CHAT.md](START_NEW_CODEX_CHAT.md) for the opening prompt for either tool.
 

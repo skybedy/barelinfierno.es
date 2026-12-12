@@ -3,9 +3,9 @@
 ## Předání mezi relacemi
 
 - **12. 12. 2026.** Uživatel schválil pokračování podle [ARCHITECTURE.md](ARCHITECTURE.md) a [DESIGN_PROPOSAL.md](DESIGN_PROPOSAL.md) a výslovně povolil průběžné místní commity. Výchozí prototyp a dokumentace jsou v commitu `03ce2f8`. A/B/C zůstávají historickým prototypem.
-- **Rozpracováno.** První etapa nové aplikace je v `cmd/elinfierno` a `internal/newsite`. Obsahuje SQLite, nezávislou editaci španělského a anglického úvodu, SEO pole, přihlášení správce, ochranu formuláře a lokální Docker Compose. Ostatní sekce a administrační formuláře čekají na implementaci. Nová aplikace se nenasazovala.
-- **Kontroly.** `GODEBUG=goindex=0 GOPROXY=off GOSUMDB=off go test ./...` prošlo včetně testu přihlášení, ochrany formuláře a nezávislosti jazyků. Nové CSS používá samostatný soubor a nevyžaduje build Tailwindu. Docker build zatím není ověřený.
-- **Další krok.** Dokončit veřejné sekce a jejich editaci, rozpis, ceny, události a média. Před publikací ověřit obsah a práva k fotografiím. Ujasnit shishu a rezervace podle skutečné nabídky baru.
+- **Rozpracováno.** Nová aplikace je v `cmd/elinfierno` a `internal/newsite`. Obsahuje SQLite, nezávislou editaci španělského a anglického úvodu i dalších sekcí, jejich viditelnost, SEO pole, přihlášení správce, ochranu formulářů a lokální Docker Compose. Nabídka s cenami, fotografie, události a provozní údaje čekají na samostatné modely a formuláře. Nová aplikace se nenasazovala.
+- **Kontroly.** `GODEBUG=goindex=0 GOPROXY=off GOSUMDB=off go test ./...` prošlo včetně testů přihlášení, ochrany formuláře, oddělení jazyků, skrytí sekce a detekce současné změny. `docker compose config` prošlo. Nové CSS používá samostatný soubor a nevyžaduje build Tailwindu. Docker build zatím není ověřený.
+- **Další krok.** Zavést nabídku s kategoriemi a cenami, kontakty a otevírací dobu, události a správu médií. Následně propojit fotografie s návrhem. Před publikací ověřit obsah a práva k fotografiím. Ujasnit shishu a rezervace podle skutečné nabídky baru.
 - **Podklady.** Originály screenshotů byly zobrazeny v chatu Codexu. V repozitáři je jejich slovní rozbor. Pokud je potřeba prohlédnout originály i v Antigravity, přiložit je tam jako soubory.
 
 ## Architecture review

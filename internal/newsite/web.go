@@ -16,6 +16,8 @@ var assets embed.FS
 
 type pageData struct {
 	Hero     Hero
+	Sections []Section
+	Section  Section
 	OtherURL string
 	HomeURL  string
 	AdminURL string
@@ -28,6 +30,7 @@ type pageData struct {
 func (a *App) Handler() http.Handler {
 	public := template.Must(template.ParseFS(assets, "templates/public.html"))
 	editor := template.Must(template.ParseFS(assets, "templates/editor.html"))
+	sectionEditor := template.Must(template.ParseFS(assets, "templates/section-editor.html"))
 	login := template.Must(template.ParseFS(assets, "templates/admin-login.html"))
 	mux := http.NewServeMux()
 
@@ -142,6 +145,46 @@ func (a *App) Handler() http.Handler {
 		}
 		http.Redirect(w, r, "/admin/?lang="+h.Lang+"&saved=1", http.StatusSeeOther)
 	})
+	mux.HandleFunc("GET /admin/section/{code}", func(w http.ResponseWriter, r *http.Request) {
+		if !a.requireAdmin(w, r) {
+			return
+		}
+		lang := r.URL.Query().Get("lang")
+		if lang != "en" {
+			lang = "es"
+		}
+		s, err := a.Section(r.PathValue("code"), lang)
+		if err != nil {
+			http.NotFound(w, r)
+			return
+		}
+		a.sectionEditorPage(w, r, sectionEditor, s, "", r.URL.Query().Get("saved") == "1", http.StatusOK)
+	})
+	mux.HandleFunc("POST /admin/section/{code}", func(w http.ResponseWriter, r *http.Request) {
+		if !a.requireAdmin(w, r) {
+			return
+		}
+		if !checkCSRF(w, r) {
+			http.Error(w, "Invalid form token", http.StatusForbidden)
+			return
+		}
+		version, err := strconv.Atoi(r.PostForm.Get("version"))
+		if err != nil {
+			http.Error(w, "Invalid version", http.StatusBadRequest)
+			return
+		}
+		s := Section{
+			Code: r.PathValue("code"), Lang: r.PostForm.Get("lang"),
+			Eyebrow: r.PostForm.Get("eyebrow"), Title: r.PostForm.Get("title"),
+			Body: r.PostForm.Get("body"), Visible: r.PostForm.Get("visible") == "1",
+			Version: version,
+		}
+		if err := a.SaveSection(s); err != nil {
+			a.sectionEditorPage(w, r, sectionEditor, s, err.Error(), false, http.StatusBadRequest)
+			return
+		}
+		http.Redirect(w, r, "/admin/section/"+s.Code+"?lang="+s.Lang+"&saved=1", http.StatusSeeOther)
+	})
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
@@ -157,6 +200,11 @@ func (a *App) publicPage(w http.ResponseWriter, lang string, tmpl *template.Temp
 		http.Error(w, "Cannot read content", http.StatusInternalServerError)
 		return
 	}
+	sections, err := a.Sections(lang, false)
+	if err != nil {
+		http.Error(w, "Cannot read content", http.StatusInternalServerError)
+		return
+	}
 	other := "/en/"
 	home := "/"
 	if lang == "en" {
@@ -164,7 +212,7 @@ func (a *App) publicPage(w http.ResponseWriter, lang string, tmpl *template.Temp
 		home = "/en/"
 	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	if err := tmpl.Execute(w, pageData{Hero: h, OtherURL: other, HomeURL: home}); err != nil {
+	if err := tmpl.Execute(w, pageData{Hero: h, Sections: sections, OtherURL: other, HomeURL: home}); err != nil {
 		log.Print(err)
 	}
 }
@@ -177,8 +225,23 @@ func (a *App) editorPage(w http.ResponseWriter, r *http.Request, tmpl *template.
 	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Header().Set("Cache-Control", "no-store")
+	sections, err := a.Sections(h.Lang, true)
+	if err != nil {
+		http.Error(w, "Cannot read sections", http.StatusInternalServerError)
+		return
+	}
 	w.WriteHeader(code)
-	if err := tmpl.Execute(w, pageData{Hero: h, OtherURL: "/admin/?lang=" + other, HomeURL: "/", CSRF: csrf(c.Value), Error: message, Saved: saved}); err != nil {
+	if err := tmpl.Execute(w, pageData{Hero: h, Sections: sections, OtherURL: "/admin/?lang=" + other, HomeURL: "/", CSRF: csrf(c.Value), Error: message, Saved: saved}); err != nil {
+		log.Print(err)
+	}
+}
+
+func (a *App) sectionEditorPage(w http.ResponseWriter, r *http.Request, tmpl *template.Template, s Section, message string, saved bool, code int) {
+	c, _ := r.Cookie("elinfierno_admin")
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.Header().Set("Cache-Control", "no-store")
+	w.WriteHeader(code)
+	if err := tmpl.Execute(w, pageData{Section: s, CSRF: csrf(c.Value), Error: message, Saved: saved}); err != nil {
 		log.Print(err)
 	}
 }

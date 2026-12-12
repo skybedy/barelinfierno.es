@@ -19,6 +19,9 @@
     </nav>
     {{if .Saved}}<p class="form-success" role="status">Změny byly uloženy.</p>{{end}}
     {{if .Error}}<p class="form-error" role="alert">{{.Error}}</p>{{end}}
+    <h2 class="editor-subheading">Další sekce</h2>
+    <div class="section-list">{{range .Sections}}<a href="/admin/section/{{.Code}}?lang={{.Lang}}"><span>{{.Title}}</span><small>{{if .Visible}}Zobrazeno{{else}}Skryto{{end}}</small><span aria-hidden="true">→</span></a>{{end}}</div>
+    <h2 class="editor-subheading">Úvod</h2>
     <form method="post" action="/admin/hero" class="editor-form">
       <input type="hidden" name="csrf" value="{{.CSRF}}">
       <input type="hidden" name="lang" value="{{.Hero.Lang}}">
