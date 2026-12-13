@@ -1,0 +1,1789 @@
+<!doctype html>
+<html lang="es" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bar El Infierno | Bar de terror y shishas</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&amp;family=Inter:wght@300;400;500;600;700&amp;family=Nosifer&amp;display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              obsidian: '#0a0a0c',
+              smoky: '#141418',
+              crimson: {
+                DEFAULT: '#b91c1c',
+                bright: '#dc2626',
+                dark: '#7f1d1d',
+              },
+              eerie: {
+                DEFAULT: '#7e22ce',
+                glow: '#a855f7',
+                dark: '#4c1d95',
+              },
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              horror: ['"Cinzel Decorative"', 'serif'],
+              blood: ['Nosifer', 'cursive'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body
+    class="bg-obsidian text-zinc-200 overflow-x-hidden antialiased selection:bg-crimson selection:text-white"
+  >
+    <!-- Navegación fija -->
+    <header
+      class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+          <!-- Nombre del bar -->
+          <a href="#" class="flex items-center gap-3 group">
+            <div
+              class="w-10 h-10 rounded-xl bg-gradient-to-br from-crimson to-eerie flex items-center justify-center shadow-lg shadow-crimson/30 group-hover:scale-105 transition-transform"
+            >
+              <i
+                aria-hidden="true"
+                class="fa-solid fa-skull text-white text-lg"
+              ></i>
+            </div>
+            <div>
+              <span
+                class="font-horror text-xl sm:text-2xl font-black tracking-wider text-white block leading-none"
+              >
+                BAR EL INFIERNO
+              </span>
+              <span
+                class="text-[10px] uppercase tracking-[0.25em] text-crimson-bright font-semibold"
+              >
+                Bar de terror y shishas
+              </span>
+            </div>
+          </a>
+
+          <!-- Menú de escritorio -->
+          <nav
+            aria-label="Navegación principal"
+            class="hidden md:flex items-center space-x-8"
+          >
+            <a
+              href="#o-nas"
+              class="text-sm font-medium text-zinc-300 hover:text-crimson-bright transition-colors"
+              >Nosotros</a
+            >
+            <a
+              href="#menu"
+              class="text-sm font-medium text-zinc-300 hover:text-crimson-bright transition-colors"
+              >Carta y cócteles</a
+            >
+            <a
+              href="#shisha"
+              class="text-sm font-medium text-zinc-300 hover:text-eerie-glow transition-colors"
+              >Shishas</a
+            >
+            <a
+              href="#postavy"
+              class="text-sm font-medium text-zinc-300 hover:text-crimson-bright transition-colors"
+              >Iconos del terror</a
+            >
+            <a
+              href="#kontakt"
+              class="text-sm font-medium text-zinc-300 hover:text-crimson-bright transition-colors"
+              >Contacto</a
+            >
+          </nav>
+
+          <!-- Botón de reserva y menú móvil -->
+          <div class="flex items-center gap-3">
+            <button
+              type="button"
+              data-open-reservation
+              aria-haspopup="dialog"
+              class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-crimson hover:bg-crimson-bright text-white text-sm font-semibold shadow-lg shadow-crimson/30 transition-all hover:scale-105 cursor-pointer"
+            >
+              <i aria-hidden="true" class="fa-regular fa-calendar-check"></i>
+              <span>Reservar mesa</span>
+            </button>
+
+            <!-- Botón del menú móvil -->
+            <button
+              type="button"
+              id="mobile-menu-btn"
+              aria-label="Menú móvil"
+              aria-controls="mobile-menu"
+              aria-expanded="false"
+              class="md:hidden p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white"
+            >
+              <i aria-hidden="true" class="fa-solid fa-bars text-xl"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menú desplegable para móviles -->
+      <nav
+        id="mobile-menu"
+        aria-label="Navegación móvil"
+        class="hidden md:hidden bg-obsidian/95 border-b border-crimson/30 px-4 pt-2 pb-6 space-y-3"
+      >
+        <a
+          href="#o-nas"
+          class="block py-2.5 px-3 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-crimson-bright"
+          >Nosotros</a
+        >
+        <a
+          href="#menu"
+          class="block py-2.5 px-3 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-crimson-bright"
+          >Carta y cócteles</a
+        >
+        <a
+          href="#shisha"
+          class="block py-2.5 px-3 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-eerie-glow"
+          >Shishas</a
+        >
+        <a
+          href="#postavy"
+          class="block py-2.5 px-3 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-crimson-bright"
+          >Iconos del terror</a
+        >
+        <a
+          href="#kontakt"
+          class="block py-2.5 px-3 rounded-lg text-zinc-300 hover:bg-zinc-900 hover:text-crimson-bright"
+          >Contacto y dirección</a
+        >
+        <button
+          type="button"
+          data-open-reservation
+          aria-haspopup="dialog"
+          class="w-full mt-2 py-3 rounded-xl bg-crimson text-white font-semibold shadow-lg shadow-crimson/30"
+        >
+          Reservar mesa
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Portada con humo animado -->
+      <section
+        class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden bg-gradient-to-b from-obsidian via-[#120818] to-obsidian"
+      >
+        <!-- Contenedor de partículas de humo -->
+        <div id="hero-smoke" class="smoke-container" aria-hidden="true"></div>
+
+        <!-- Resplandores de fondo -->
+        <div
+          class="absolute top-1/4 left-1/4 w-96 h-96 bg-crimson/15 rounded-full blur-[120px] pointer-events-none"
+        ></div>
+        <div
+          class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-eerie/20 rounded-full blur-[120px] pointer-events-none"
+        ></div>
+
+        <div
+          class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center py-16"
+        >
+          <!-- Horario de hoy -->
+          <div
+            class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-zinc-900/80 border border-eerie/50 text-xs sm:text-sm text-zinc-300 mb-6 shadow-lg"
+          >
+            <span
+              class="w-2 h-2 rounded-full bg-crimson-bright animate-ping"
+            ></span>
+            <span
+              >Hoy abrimos:
+              <strong class="text-white">19:00 – 02:00</strong></span
+            >
+          </div>
+
+          <!-- Título principal -->
+          <h1
+            class="font-horror text-4xl sm:text-6xl md:text-7xl font-black text-white tracking-wider mb-4 leading-tight neon-text-red"
+          >
+            EL INFIERNO
+            <span
+              class="block text-2xl sm:text-4xl md:text-5xl text-transparent bg-clip-text bg-gradient-to-r from-crimson-bright via-red-400 to-eerie-glow mt-2"
+            >
+              BAR DE TERROR Y SHISHAS
+            </span>
+          </h1>
+
+          <!-- Introducción -->
+          <p
+            class="max-w-2xl mx-auto text-base sm:text-xl text-zinc-400 font-light leading-relaxed mb-10"
+          >
+            Adéntrate en la niebla, donde cobran vida las pesadillas de culto.
+            Cócteles de autor sangrientos, humo denso de shishas prémium y una
+            atmósfera oscura que no olvidarás.
+          </p>
+
+          <!-- Accesos a la carta y a las reservas -->
+          <div
+            class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
+          >
+            <a
+              href="#menu"
+              class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-crimson to-crimson-dark hover:from-crimson-bright hover:to-crimson text-white font-semibold text-base shadow-xl shadow-crimson/30 transition-all hover:scale-105 flex items-center justify-center gap-2.5"
+            >
+              <i
+                aria-hidden="true"
+                class="fa-solid fa-martini-glass-citrus"
+              ></i>
+              <span>Explorar la carta</span>
+            </a>
+            <button
+              type="button"
+              data-open-reservation
+              aria-haspopup="dialog"
+              class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-zinc-900/90 hover:bg-zinc-800 text-white border border-eerie/60 hover:border-eerie-glow font-semibold text-base shadow-xl transition-all hover:scale-105 flex items-center justify-center gap-2.5 cursor-pointer"
+            >
+              <i aria-hidden="true" class="fa-solid fa-cloud"></i>
+              <span>Reservar mesa y shisha</span>
+            </button>
+          </div>
+
+          <!-- Enlaces a la ubicación y a las redes sociales -->
+          <div
+            class="flex flex-wrap items-center justify-center gap-6 text-sm text-zinc-400"
+          >
+            <a
+              href="#kontakt"
+              class="flex items-center gap-2 hover:text-white transition-colors"
+            >
+              <i
+                aria-hidden="true"
+                class="fa-solid fa-location-dot text-crimson-bright"
+              ></i>
+              <span>Calle El Coronel 8, Los Cristianos</span>
+            </a>
+            <span class="hidden sm:inline text-zinc-700">|</span>
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-2 hover:text-pink-400 transition-colors"
+            >
+              <i
+                aria-hidden="true"
+                class="fa-brands fa-instagram text-lg text-eerie-glow"
+              ></i>
+              <span>Instagram</span>
+            </a>
+            <span class="hidden sm:inline text-zinc-700">|</span>
+            <a
+              href="https://tiktok.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-2 hover:text-cyan-400 transition-colors"
+            >
+              <i
+                aria-hidden="true"
+                class="fa-brands fa-tiktok text-base text-crimson-bright"
+              ></i>
+              <span>TikTok</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Transición a la siguiente sección -->
+        <div
+          class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-obsidian to-transparent z-10"
+        ></div>
+      </section>
+
+      <!-- El bar y su ambiente -->
+      <section id="o-nas" class="py-20 bg-obsidian relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <!-- Presentación del bar -->
+            <div>
+              <span
+                class="text-xs font-bold uppercase tracking-[0.25em] text-crimson-bright block mb-2"
+                >Donde el miedo sabe bien</span
+              >
+              <h2
+                class="font-horror text-3xl sm:text-4xl font-bold text-white mb-6"
+              >
+                Un refugio oscuro para amantes del terror y del humo denso
+              </h2>
+              <p class="text-zinc-400 leading-relaxed mb-6">
+                En <strong class="text-white">Bar El Infierno</strong> unimos
+                nuestra pasión por los clásicos del cine de terror, la
+                coctelería de primer nivel y las shishas impecables. Cada rincón
+                de nuestro bar cuenta una historia, desde las siluetas de
+                asesinos de culto iluminadas con neón hasta los reservados VIP
+                envueltos en una niebla misteriosa.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-8">
+                <div class="p-4 rounded-2xl bg-smoky border border-zinc-800/80">
+                  <i
+                    aria-hidden="true"
+                    class="fa-solid fa-flask text-2xl text-crimson-bright mb-2"
+                  ></i>
+                  <h3 class="font-semibold text-white text-sm">
+                    Cócteles sangrientos
+                  </h3>
+                  <p class="text-xs text-zinc-400 mt-1">
+                    Cócteles de autor con hielo seco y humo.
+                  </p>
+                </div>
+                <div class="p-4 rounded-2xl bg-smoky border border-zinc-800/80">
+                  <i
+                    aria-hidden="true"
+                    class="fa-solid fa-wind text-2xl text-eerie-glow mb-2"
+                  ></i>
+                  <h3 class="font-semibold text-white text-sm">
+                    Shishas prémium
+                  </h3>
+                  <p class="text-xs text-zinc-400 mt-1">
+                    Shishas de diseño y mezclas secretas de tabaco.
+                  </p>
+                </div>
+                <div class="p-4 rounded-2xl bg-smoky border border-zinc-800/80">
+                  <i
+                    aria-hidden="true"
+                    class="fa-solid fa-mask text-2xl text-crimson-bright mb-2"
+                  ></i>
+                  <h3 class="font-semibold text-white text-sm">
+                    Iconos del terror
+                  </h3>
+                  <p class="text-xs text-zinc-400 mt-1">
+                    Un interior único inspirado en los clásicos del cine.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tarjeta de experiencia VIP -->
+            <div class="relative">
+              <div
+                class="rounded-3xl overflow-hidden border border-eerie/40 bg-smoky p-6 sm:p-8 neon-border-purple relative"
+              >
+                <!-- Motivo decorativo en SVG -->
+                <div
+                  class="flex items-center justify-between border-b border-zinc-800 pb-5 mb-6"
+                >
+                  <div>
+                    <span
+                      class="text-xs text-eerie-glow uppercase tracking-widest font-semibold"
+                      >Experiencia VIP</span
+                    >
+                    <h3 class="font-horror text-2xl text-white mt-1">
+                      Una pesadilla hecha realidad
+                    </h3>
+                  </div>
+                  <div
+                    class="w-12 h-12 rounded-2xl bg-crimson/20 border border-crimson/50 flex items-center justify-center text-crimson-bright"
+                  >
+                    <i
+                      aria-hidden="true"
+                      class="fa-solid fa-ghost text-2xl float-eerie"
+                    ></i>
+                  </div>
+                </div>
+
+                <ul class="space-y-4 text-sm text-zinc-300">
+                  <li class="flex items-start gap-3">
+                    <i
+                      aria-hidden="true"
+                      class="fa-solid fa-check text-crimson-bright mt-1"
+                    ></i>
+                    <span
+                      ><strong>Reservados temáticos:</strong> Reserva una mesa
+                      en la zona de Elm Street, Crystal Lake o Derry.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <i
+                      aria-hidden="true"
+                      class="fa-solid fa-check text-eerie-glow mt-1"
+                    ></i>
+                    <span
+                      ><strong>Presentaciones sorprendentes:</strong> Bebidas
+                      servidas en bolsas de sangre, calaveras o bajo una campana
+                      de humo.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-3">
+                    <i
+                      aria-hidden="true"
+                      class="fa-solid fa-check text-crimson-bright mt-1"
+                    ></i>
+                    <span
+                      ><strong>Noches de terror los fines de semana:</strong>
+                      Sesiones de DJ, proyecciones de cine y espectáculos de
+                      humo.</span
+                    >
+                  </li>
+                </ul>
+
+                <div
+                  class="mt-8 pt-5 border-t border-zinc-800 flex items-center justify-between"
+                >
+                  <div>
+                    <p class="text-xs text-zinc-400">
+                      ¿Quieres vivir la oscuridad en tu propia piel?
+                    </p>
+                    <p class="text-sm font-semibold text-white">
+                      Aforo limitado
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    data-open-reservation
+                    aria-haspopup="dialog"
+                    class="px-4 py-2.5 rounded-xl bg-eerie hover:bg-eerie-glow text-white text-sm font-medium transition-colors cursor-pointer"
+                  >
+                    Reservar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Carta interactiva de bebidas -->
+      <section
+        id="menu"
+        class="py-20 bg-smoky/60 border-y border-zinc-900 relative"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span
+              class="text-xs font-bold uppercase tracking-[0.25em] text-crimson-bright"
+              >Carta de bebidas</span
+            >
+            <h2
+              class="font-horror text-3xl sm:text-5xl font-bold text-white mt-2 mb-4"
+            >
+              Carta y cócteles mortales
+            </h2>
+            <p class="text-zinc-400 text-sm sm:text-base">
+              Elige tu veneno. Cada cóctel se inspira en un icono del terror y
+              está preparado para despertar tus sentidos.
+            </p>
+
+            <!-- Selector de categorías -->
+            <div
+              id="menu-switcher"
+              role="group"
+              aria-label="Categorías de bebidas"
+              class="inline-flex p-1.5 rounded-2xl bg-obsidian border border-zinc-800 mt-8"
+            >
+              <button
+                type="button"
+                aria-controls="content-cocktails"
+                aria-pressed="true"
+                class="px-6 py-2.5 rounded-xl text-sm font-semibold transition-all text-zinc-400 hover:text-white aria-pressed:bg-crimson aria-pressed:text-white aria-pressed:shadow-lg aria-pressed:shadow-crimson/30 cursor-pointer"
+              >
+                <i aria-hidden="true" class="fa-solid fa-martini-glass mr-2"></i
+                >Cócteles de terror
+              </button>
+              <button
+                type="button"
+                aria-controls="content-shots"
+                aria-pressed="false"
+                class="px-6 py-2.5 rounded-xl text-sm font-semibold transition-all text-zinc-400 hover:text-white aria-pressed:bg-eerie aria-pressed:text-white aria-pressed:shadow-lg aria-pressed:shadow-eerie/30 cursor-pointer"
+              >
+                <i aria-hidden="true" class="fa-solid fa-syringe mr-2"></i
+                >Chupitos sangrientos y sin alcohol
+              </button>
+            </div>
+          </div>
+
+          <!-- Cócteles de terror -->
+          <div
+            id="content-cocktails"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
+            <!-- Drink 1: Freddy Krueger -->
+            <div
+              class="group rounded-2xl bg-obsidian border border-zinc-800/90 hover:border-crimson/70 p-6 transition-all duration-300 neon-border-red flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-start justify-between gap-4 mb-3">
+                  <div>
+                    <span
+                      class="text-[11px] uppercase tracking-wider text-crimson-bright font-bold"
+                      >Elm Street Special</span
+                    >
+                    <h3
+                      class="font-horror text-xl text-white group-hover:text-crimson-bright transition-colors mt-0.5"
+                    >
+                      Freddy’s Nightmare
+                    </h3>
+                  </div>
+                  <span
+                    class="px-3 py-1 rounded-lg bg-crimson/15 border border-crimson/30 text-crimson-bright font-bold text-sm whitespace-nowrap"
+                  >
+                    219 CZK
+                  </span>
+                </div>
+                <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+                  Un cóctel ahumado de color rojo oscuro que te quitará las
+                  ganas de dormir. Se sirve con canela humeante y un efecto de
+                  cuchilla.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-zinc-900 text-xs text-zinc-500">
+                <strong class="text-zinc-300">Ingredientes:</strong> Ron
+                especiado, licor de guindas, naranja sanguina, lima y humo de
+                roble.
+              </div>
+            </div>
+
+            <!-- Drink 2: Pennywise -->
+            <div
+              class="group rounded-2xl bg-obsidian border border-zinc-800/90 hover:border-crimson/70 p-6 transition-all duration-300 neon-border-red flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-start justify-between gap-4 mb-3">
+                  <div>
+                    <span
+                      class="text-[11px] uppercase tracking-wider text-crimson-bright font-bold"
+                      >It</span
+                    >
+                    <h3
+                      class="font-horror text-xl text-white group-hover:text-crimson-bright transition-colors mt-0.5"
+                    >
+                      Pennywise Red Balloon
+                    </h3>
+                  </div>
+                  <span
+                    class="px-3 py-1 rounded-lg bg-crimson/15 border border-crimson/30 text-crimson-bright font-bold text-sm whitespace-nowrap"
+                  >
+                    229 CZK
+                  </span>
+                </div>
+                <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+                  Un cóctel dulcemente aterrador, coronado por una burbuja roja
+                  comestible que estalla ante ti y libera humo aromático.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-zinc-900 text-xs text-zinc-500">
+                <strong class="text-zinc-300">Ingredientes:</strong> Ginebra
+                prémium, puré de fresa y chile, prosecco, limón y una burbuja de
+                humo.
+              </div>
+            </div>
+
+            <!-- Drink 3: Jason Voorhees -->
+            <div
+              class="group rounded-2xl bg-obsidian border border-zinc-800/90 hover:border-eerie/70 p-6 transition-all duration-300 flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-start justify-between gap-4 mb-3">
+                  <div>
+                    <span
+                      class="text-[11px] uppercase tracking-wider text-eerie-glow font-bold"
+                      >Viernes 13</span
+                    >
+                    <h3
+                      class="font-horror text-xl text-white group-hover:text-eerie-glow transition-colors mt-0.5"
+                    >
+                      Jason’s Crystal Lake
+                    </h3>
+                  </div>
+                  <span
+                    class="px-3 py-1 rounded-lg bg-eerie/20 border border-eerie/40 text-eerie-glow font-bold text-sm whitespace-nowrap"
+                  >
+                    209 CZK
+                  </span>
+                </div>
+                <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+                  Una poción helada de color azul violáceo, surgida de las
+                  profundidades del lago maldito, con una niebla misteriosa de
+                  hielo seco.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-zinc-900 text-xs text-zinc-500">
+                <strong class="text-zinc-300">Ingredientes:</strong> Vodka,
+                curaçao azul, sirope de mora, cerveza de jengibre y hielo seco.
+              </div>
+            </div>
+
+            <!-- Drink 4: Ghostface -->
+            <div
+              class="group rounded-2xl bg-obsidian border border-zinc-800/90 hover:border-eerie/70 p-6 transition-all duration-300 flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-start justify-between gap-4 mb-3">
+                  <div>
+                    <span
+                      class="text-[11px] uppercase tracking-wider text-eerie-glow font-bold"
+                      >Scream</span
+                    >
+                    <h3
+                      class="font-horror text-xl text-white group-hover:text-eerie-glow transition-colors mt-0.5"
+                    >
+                      Ghostface Scream
+                    </h3>
+                  </div>
+                  <span
+                    class="px-3 py-1 rounded-lg bg-eerie/20 border border-eerie/40 text-eerie-glow font-bold text-sm whitespace-nowrap"
+                  >
+                    215 CZK
+                  </span>
+                </div>
+                <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+                  Un contraste de sabores en blanco y negro. Una base negra como
+                  el carbón bajo una suave espuma de vainilla te arrancará un
+                  grito de alegría.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-zinc-900 text-xs text-zinc-500">
+                <strong class="text-zinc-300">Ingredientes:</strong> Tequila
+                reposado, carbón activado, lima, agave y espuma blanca.
+              </div>
+            </div>
+
+            <!-- Drink 5: Dracula -->
+            <div
+              class="group rounded-2xl bg-obsidian border border-zinc-800/90 hover:border-crimson/70 p-6 transition-all duration-300 neon-border-red flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-start justify-between gap-4 mb-3">
+                  <div>
+                    <span
+                      class="text-[11px] uppercase tracking-wider text-crimson-bright font-bold"
+                      >Transilvania</span
+                    >
+                    <h3
+                      class="font-horror text-xl text-white group-hover:text-crimson-bright transition-colors mt-0.5"
+                    >
+                      Dracula’s Blood Bag
+                    </h3>
+                  </div>
+                  <span
+                    class="px-3 py-1 rounded-lg bg-crimson/15 border border-crimson/30 text-crimson-bright font-bold text-sm whitespace-nowrap"
+                  >
+                    239 CZK
+                  </span>
+                </div>
+                <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+                  Nuestro cóctel más popular, servido en una auténtica bolsa de
+                  sangre del grupo AB−.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-zinc-900 text-xs text-zinc-500">
+                <strong class="text-zinc-300">Ingredientes:</strong> Ron oscuro,
+                granada, hibisco, arándanos rojos y un toque de absenta.
+              </div>
+            </div>
+
+            <!-- Drink 6: Michael Myers -->
+            <div
+              class="group rounded-2xl bg-obsidian border border-zinc-800/90 hover:border-crimson/70 p-6 transition-all duration-300 neon-border-red flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-start justify-between gap-4 mb-3">
+                  <div>
+                    <span
+                      class="text-[11px] uppercase tracking-wider text-crimson-bright font-bold"
+                      >Halloween 1978</span
+                    >
+                    <h3
+                      class="font-horror text-xl text-white group-hover:text-crimson-bright transition-colors mt-0.5"
+                    >
+                      Haddonfield Shadow
+                    </h3>
+                  </div>
+                  <span
+                    class="px-3 py-1 rounded-lg bg-crimson/15 border border-crimson/30 text-crimson-bright font-bold text-sm whitespace-nowrap"
+                  >
+                    225 CZK
+                  </span>
+                </div>
+                <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+                  Silencioso, intenso e implacable. Whisky ahumado con notas de
+                  calabaza asada y sirope de arce.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-zinc-900 text-xs text-zinc-500">
+                <strong class="text-zinc-300">Ingredientes:</strong> Bourbon,
+                whisky ahumado, sirope especiado de calabaza y amargo de
+                Angostura.
+              </div>
+            </div>
+          </div>
+
+          <!-- Chupitos y bebidas sin alcohol -->
+          <div
+            id="content-shots"
+            class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          >
+            <!-- Shot 1 -->
+            <div
+              class="rounded-2xl bg-obsidian border border-zinc-800 p-6 flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex justify-between items-start mb-3">
+                  <div>
+                    <span
+                      class="text-[11px] uppercase tracking-wider text-crimson-bright font-bold"
+                      >Chupito en jeringa</span
+                    >
+                    <h3 class="font-horror text-xl text-white mt-0.5">
+                      Zombie Antidote (4x)
+                    </h3>
+                  </div>
+                  <span
+                    class="px-3 py-1 rounded-lg bg-crimson/15 text-crimson-bright font-bold text-sm"
+                    >240 CZK</span
+                  >
+                </div>
+                <p class="text-zinc-400 text-sm mb-4">
+                  Cuatro jeringas llenas de un elixir de supervivencia en verde
+                  neón y rojo sangre.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-zinc-900 text-xs text-zinc-500">
+                <strong class="text-zinc-300">Ingredientes:</strong> Licor de
+                melón, vodka, lima y granadina.
+              </div>
+            </div>
+
+            <!-- Shot 2 -->
+            <div
+              class="rounded-2xl bg-obsidian border border-zinc-800 p-6 flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex justify-between items-start mb-3">
+                  <div>
+                    <span
+                      class="text-[11px] uppercase tracking-wider text-crimson-bright font-bold"
+                      >Chupito flambeado</span
+                    >
+                    <h3 class="font-horror text-xl text-white mt-0.5">
+                      Hellraiser Brain
+                    </h3>
+                  </div>
+                  <span
+                    class="px-3 py-1 rounded-lg bg-crimson/15 text-crimson-bright font-bold text-sm"
+                    >95 CZK</span
+                  >
+                </div>
+                <p class="text-zinc-400 text-sm mb-4">
+                  Un chupito inquietante que recuerda a un cerebro flotando en
+                  sangre, rematado con unas gotas de ron en llamas.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-zinc-900 text-xs text-zinc-500">
+                <strong class="text-zinc-300">Ingredientes:</strong> Licor de
+                melocotón, Baileys, granadina y Stroh 80.
+              </div>
+            </div>
+
+            <!-- Shot 3 -->
+            <div
+              class="rounded-2xl bg-obsidian border border-zinc-800 p-6 flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex justify-between items-start mb-3">
+                  <div>
+                    <span
+                      class="text-[11px] uppercase tracking-wider text-eerie-glow font-bold"
+                      >Cóctel sin alcohol</span
+                    >
+                    <h3 class="font-horror text-xl text-white mt-0.5">
+                      Virgin Vampire
+                    </h3>
+                  </div>
+                  <span
+                    class="px-3 py-1 rounded-lg bg-eerie/20 text-eerie-glow font-bold text-sm"
+                    >135 CZK</span
+                  >
+                </div>
+                <p class="text-zinc-400 text-sm mb-4">
+                  Una opción refrescante sin alcohol con efecto de humo y el
+                  mismo aspecto peligroso.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-zinc-900 text-xs text-zinc-500">
+                <strong class="text-zinc-300">Ingredientes:</strong> Zumo de
+                guindas, grosella negra, romero, tónica y lima.
+              </div>
+            </div>
+
+            <!-- Shot 4 -->
+            <div
+              class="rounded-2xl bg-obsidian border border-zinc-800 p-6 flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex justify-between items-start mb-3">
+                  <div>
+                    <span
+                      class="text-[11px] uppercase tracking-wider text-eerie-glow font-bold"
+                      >Cóctel sin alcohol</span
+                    >
+                    <h3 class="font-horror text-xl text-white mt-0.5">
+                      Ectoplasm Fizz
+                    </h3>
+                  </div>
+                  <span
+                    class="px-3 py-1 rounded-lg bg-eerie/20 text-eerie-glow font-bold text-sm"
+                    >139 CZK</span
+                  >
+                </div>
+                <p class="text-zinc-400 text-sm mb-4">
+                  Un cóctel sin alcohol de sabor ácido y color violeta
+                  brillante, con menta y hielo picado.
+                </p>
+              </div>
+              <div class="pt-3 border-t border-zinc-900 text-xs text-zinc-500">
+                <strong class="text-zinc-300">Ingredientes:</strong>
+                Sirope de lavanda y arándanos, limón, menta y agua con gas.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Salón de shishas -->
+      <section id="shisha" class="py-24 bg-obsidian relative overflow-hidden">
+        <!-- Humo de fondo -->
+        <div id="shisha-smoke" class="smoke-container" aria-hidden="true"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div
+            class="flex flex-col lg:flex-row lg:items-end justify-between mb-14 gap-6"
+          >
+            <div>
+              <span
+                class="text-xs font-bold uppercase tracking-[0.25em] text-eerie-glow"
+                >Humo denso y sabores oscuros</span
+              >
+              <h2
+                class="font-horror text-3xl sm:text-5xl font-bold text-white mt-2"
+              >
+                Salón de shishas
+              </h2>
+            </div>
+            <p class="text-zinc-400 max-w-xl text-sm sm:text-base">
+              Solo usamos shishas de acero inoxidable de primera calidad,
+              tabacos prémium claros y oscuros y carbón natural de coco.
+              Nuestros especialistas preparan la mezcla a tu gusto.
+            </p>
+          </div>
+
+          <!-- Carta de shishas -->
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12"
+          >
+            <!-- Shisha 1 -->
+            <div
+              class="rounded-3xl bg-gradient-to-b from-smoky to-obsidian border border-eerie/40 p-6 hover:border-eerie-glow transition-all group"
+            >
+              <div
+                class="w-12 h-12 rounded-2xl bg-eerie/20 flex items-center justify-center text-eerie-glow mb-5 group-hover:scale-110 transition-transform"
+              >
+                <i
+                  aria-hidden="true"
+                  class="fa-solid fa-cloud-moon text-xl"
+                ></i>
+              </div>
+              <div class="flex justify-between items-center mb-2">
+                <h3 class="font-horror text-lg text-white">Dark Mist</h3>
+                <span class="text-eerie-glow font-bold">390 CZK</span>
+              </div>
+              <p class="text-xs text-zinc-400 leading-relaxed mb-4">
+                Tabaco oscuro con sabor intenso a moras silvestres, regaliz y
+                mentol refrescante.
+              </p>
+              <span
+                class="inline-block text-[11px] px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800"
+              >
+                Intensidad: media a alta
+              </span>
+            </div>
+
+            <!-- Shisha 2 -->
+            <div
+              class="rounded-3xl bg-gradient-to-b from-smoky to-obsidian border border-crimson/40 p-6 hover:border-crimson-bright transition-all group"
+            >
+              <div
+                class="w-12 h-12 rounded-2xl bg-crimson/20 flex items-center justify-center text-crimson-bright mb-5 group-hover:scale-110 transition-transform"
+              >
+                <i aria-hidden="true" class="fa-solid fa-fire text-xl"></i>
+              </div>
+              <div class="flex justify-between items-center mb-2">
+                <h3 class="font-horror text-lg text-white">
+                  Blood Orange &amp; Ice
+                </h3>
+                <span class="text-crimson-bright font-bold">390 CZK</span>
+              </div>
+              <p class="text-xs text-zinc-400 leading-relaxed mb-4">
+                Naranja sanguina jugosa, pomelo y un toque helado que refresca
+                en cada calada.
+              </p>
+              <span
+                class="inline-block text-[11px] px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800"
+              >
+                Intensidad: suave y fresca
+              </span>
+            </div>
+
+            <!-- Shisha 3 -->
+            <div
+              class="rounded-3xl bg-gradient-to-b from-smoky to-obsidian border border-eerie/40 p-6 hover:border-eerie-glow transition-all group"
+            >
+              <div
+                class="w-12 h-12 rounded-2xl bg-eerie/20 flex items-center justify-center text-eerie-glow mb-5 group-hover:scale-110 transition-transform"
+              >
+                <i
+                  aria-hidden="true"
+                  class="fa-solid fa-skull-crossbones text-xl"
+                ></i>
+              </div>
+              <div class="flex justify-between items-center mb-2">
+                <h3 class="font-horror text-lg text-white">Midnight Berry</h3>
+                <span class="text-eerie-glow font-bold">410 CZK</span>
+              </div>
+              <p class="text-xs text-zinc-400 leading-relaxed mb-4">
+                Mezcla nocturna secreta de grosellas negras, arándanos, uvas y
+                especias suaves.
+              </p>
+              <span
+                class="inline-block text-[11px] px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800"
+              >
+                Intensidad: media
+              </span>
+            </div>
+
+            <!-- Shisha 4 -->
+            <div
+              class="rounded-3xl bg-gradient-to-b from-smoky to-obsidian border border-crimson/40 p-6 hover:border-crimson-bright transition-all group"
+            >
+              <div
+                class="w-12 h-12 rounded-2xl bg-crimson/20 flex items-center justify-center text-crimson-bright mb-5 group-hover:scale-110 transition-transform"
+              >
+                <i aria-hidden="true" class="fa-solid fa-tree text-xl"></i>
+              </div>
+              <div class="flex justify-between items-center mb-2">
+                <h3 class="font-horror text-lg text-white">Smoky Forest</h3>
+                <span class="text-crimson-bright font-bold">430 CZK</span>
+              </div>
+              <p class="text-xs text-zinc-400 leading-relaxed mb-4">
+                Una mezcla terrosa de notas de pino, fresas silvestres y madera
+                ahumada para fumadores exigentes.
+              </p>
+              <span
+                class="inline-block text-[11px] px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800"
+              >
+                Intensidad: alta (hoja oscura)
+              </span>
+            </div>
+          </div>
+
+          <!-- Extras para la shisha -->
+          <div
+            class="rounded-3xl bg-smoky/90 border border-zinc-800 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6"
+          >
+            <div>
+              <h4 class="font-horror text-xl text-white mb-2">
+                Mejora tu ritual
+              </h4>
+              <div
+                class="flex flex-wrap gap-3 text-xs sm:text-sm text-zinc-300"
+              >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-obsidian border border-zinc-800"
+                  >🍍 Cazoleta de fruta fresca (piña o pomelo)
+                  <strong class="text-crimson-bright">+150 CZK</strong></span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-obsidian border border-zinc-800"
+                  >❄️ Boquilla helada tipo bazuca
+                  <strong class="text-eerie-glow">+50 CZK</strong></span
+                >
+                <span
+                  class="px-3 py-1.5 rounded-xl bg-obsidian border border-zinc-800"
+                  >🍷 Base con vino o zumo
+                  <strong class="text-crimson-bright">+90 CZK</strong></span
+                >
+              </div>
+            </div>
+            <button
+              type="button"
+              data-open-reservation="Shisha y mesa"
+              aria-haspopup="dialog"
+              class="w-full md:w-auto px-6 py-3.5 rounded-xl bg-eerie hover:bg-eerie-glow text-white font-semibold text-sm whitespace-nowrap transition-all cursor-pointer"
+            >
+              Pedir una shisha para la mesa
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Personajes y ambiente del bar -->
+      <section id="postavy" class="py-20 bg-smoky/40 border-t border-zinc-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-2xl mx-auto mb-14">
+            <span
+              class="text-xs font-bold uppercase tracking-[0.25em] text-crimson-bright"
+              >Nuestros clientes habituales</span
+            >
+            <h2
+              class="font-horror text-3xl sm:text-5xl font-bold text-white mt-2 mb-4"
+            >
+              Iconos de culto del terror
+            </h2>
+            <p class="text-zinc-400 text-sm sm:text-base">
+              Dentro del bar encontrarás figuras a tamaño real, instalaciones de
+              neón y zonas temáticas dedicadas a las leyendas del cine de
+              terror.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Jason Voorhees -->
+            <div
+              class="group relative rounded-3xl bg-obsidian border border-zinc-800 hover:border-crimson p-6 text-center transition-all duration-300 hover:-translate-y-2"
+            >
+              <div
+                class="w-24 h-24 mx-auto mb-5 rounded-full bg-zinc-900 border border-crimson/40 flex items-center justify-center group-hover:shadow-[0_0_25px_rgba(220,38,38,0.5)] transition-all"
+              >
+                <!-- Máscara de hockey en SVG -->
+                <svg
+                  aria-hidden="true"
+                  class="w-14 h-14 text-zinc-200 group-hover:text-crimson-bright transition-colors"
+                  viewBox="0 0 64 64"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <path
+                    d="M16 24C16 13 23 8 32 8C41 8 48 13 48 24V38C48 49 40 56 32 56C24 56 16 49 16 38V24Z"
+                    fill="#18181b"
+                  ></path>
+                  <circle
+                    cx="24"
+                    cy="27"
+                    r="4"
+                    fill="#dc2626"
+                    stroke="none"
+                  ></circle>
+                  <circle
+                    cx="40"
+                    cy="27"
+                    r="4"
+                    fill="#dc2626"
+                    stroke="none"
+                  ></circle>
+                  <path
+                    d="M28 15L32 20L36 15"
+                    stroke="#dc2626"
+                    stroke-width="3"
+                  ></path>
+                  <circle cx="26" cy="40" r="1.5" fill="currentColor"></circle>
+                  <circle cx="32" cy="40" r="1.5" fill="currentColor"></circle>
+                  <circle cx="38" cy="40" r="1.5" fill="currentColor"></circle>
+                  <circle cx="28" cy="46" r="1.5" fill="currentColor"></circle>
+                  <circle cx="36" cy="46" r="1.5" fill="currentColor"></circle>
+                </svg>
+              </div>
+              <h3 class="font-horror text-xl text-white mb-1">
+                Jason Voorhees
+              </h3>
+              <span
+                class="text-xs text-crimson-bright font-semibold uppercase tracking-wider block mb-3"
+                >Zona Crystal Lake</span
+              >
+              <p class="text-xs text-zinc-400 leading-relaxed">
+                Una máscara de hockey a tamaño real vigila nuestra barra
+                principal. El sitio perfecto para una foto en Instagram.
+              </p>
+            </div>
+
+            <!-- Ghostface -->
+            <div
+              class="group relative rounded-3xl bg-obsidian border border-zinc-800 hover:border-eerie p-6 text-center transition-all duration-300 hover:-translate-y-2"
+            >
+              <div
+                class="w-24 h-24 mx-auto mb-5 rounded-full bg-zinc-900 border border-eerie/40 flex items-center justify-center group-hover:shadow-[0_0_25px_rgba(126,34,206,0.5)] transition-all"
+              >
+                <!-- Máscara de Scream en SVG -->
+                <svg
+                  aria-hidden="true"
+                  class="w-14 h-14 text-zinc-200 group-hover:text-eerie-glow transition-colors"
+                  viewBox="0 0 64 64"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <path
+                    d="M18 22C18 12 24 8 32 8C40 8 46 12 46 22C46 32 42 40 39 48C37 53 35 56 32 56C29 56 27 53 25 48C22 40 18 32 18 22Z"
+                    fill="#18181b"
+                  ></path>
+                  <ellipse
+                    cx="25"
+                    cy="24"
+                    rx="3.5"
+                    ry="5"
+                    transform="rotate(-15 25 24)"
+                    fill="#a855f7"
+                    stroke="none"
+                  ></ellipse>
+                  <ellipse
+                    cx="39"
+                    cy="24"
+                    rx="3.5"
+                    ry="5"
+                    transform="rotate(15 39 24)"
+                    fill="#a855f7"
+                    stroke="none"
+                  ></ellipse>
+                  <ellipse
+                    cx="32"
+                    cy="43"
+                    rx="3.5"
+                    ry="8"
+                    fill="#a855f7"
+                    stroke="none"
+                  ></ellipse>
+                </svg>
+              </div>
+              <h3 class="font-horror text-xl text-white mb-1">Ghostface</h3>
+              <span
+                class="text-xs text-eerie-glow font-semibold uppercase tracking-wider block mb-3"
+                >Reservado VIP de neón</span
+              >
+              <p class="text-xs text-zinc-400 leading-relaxed">
+                «¿Cuál es tu película de terror favorita?» Un neón violeta
+                ilumina el salón privado del fondo.
+              </p>
+            </div>
+
+            <!-- Freddy Krueger -->
+            <div
+              class="group relative rounded-3xl bg-obsidian border border-zinc-800 hover:border-crimson p-6 text-center transition-all duration-300 hover:-translate-y-2"
+            >
+              <div
+                class="w-24 h-24 mx-auto mb-5 rounded-full bg-zinc-900 border border-crimson/40 flex items-center justify-center group-hover:shadow-[0_0_25px_rgba(220,38,38,0.5)] transition-all"
+              >
+                <!-- Garras en SVG -->
+                <svg
+                  aria-hidden="true"
+                  class="w-14 h-14 text-zinc-200 group-hover:text-crimson-bright transition-colors"
+                  viewBox="0 0 64 64"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <path
+                    d="M16 12C20 26 22 38 20 52"
+                    stroke="#dc2626"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  ></path>
+                  <path
+                    d="M27 10C30 25 31 38 29 54"
+                    stroke="#dc2626"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  ></path>
+                  <path
+                    d="M38 10C40 25 41 38 39 54"
+                    stroke="#dc2626"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  ></path>
+                  <path
+                    d="M48 13C49 26 49 38 47 51"
+                    stroke="#dc2626"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  ></path>
+                </svg>
+              </div>
+              <h3 class="font-horror text-xl text-white mb-1">
+                Freddy Krueger
+              </h3>
+              <span
+                class="text-xs text-crimson-bright font-semibold uppercase tracking-wider block mb-3"
+                >Salón de calderas</span
+              >
+              <p class="text-xs text-zinc-400 leading-relaxed">
+                Una zona de estilo industrial con iluminación roja, ladrillo
+                visto y una réplica del guante metálico.
+              </p>
+            </div>
+
+            <!-- Pennywise -->
+            <div
+              class="group relative rounded-3xl bg-obsidian border border-zinc-800 hover:border-crimson p-6 text-center transition-all duration-300 hover:-translate-y-2"
+            >
+              <div
+                class="w-24 h-24 mx-auto mb-5 rounded-full bg-zinc-900 border border-crimson/40 flex items-center justify-center group-hover:shadow-[0_0_25px_rgba(220,38,38,0.5)] transition-all"
+              >
+                <!-- Globo rojo en SVG -->
+                <svg
+                  aria-hidden="true"
+                  class="w-14 h-14 float-eerie"
+                  viewBox="0 0 64 64"
+                  fill="none"
+                >
+                  <path
+                    d="M32 10C22 10 16 17 16 26C16 35 26 42 32 45C38 42 48 35 48 26C48 17 42 10 32 10Z"
+                    fill="#dc2626"
+                  ></path>
+                  <path d="M30 45L34 45L32 48L30 45Z" fill="#dc2626"></path>
+                  <path
+                    d="M32 48C32 52 29 54 32 58"
+                    stroke="#a1a1aa"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                  ></path>
+                  <ellipse
+                    cx="25"
+                    cy="20"
+                    rx="3"
+                    ry="5"
+                    transform="rotate(-25 25 20)"
+                    fill="rgba(255,255,255,0.3)"
+                  ></ellipse>
+                </svg>
+              </div>
+              <h3 class="font-horror text-xl text-white mb-1">Pennywise</h3>
+              <span
+                class="text-xs text-crimson-bright font-semibold uppercase tracking-wider block mb-3"
+                >Muro del terror</span
+              >
+              <p class="text-xs text-zinc-400 leading-relaxed">
+                «Aquí abajo todos flotamos». Un rincón misterioso con espejos y
+                globos rojos flotantes.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contacto, dirección y redes sociales -->
+      <section
+        id="kontakt"
+        class="py-24 bg-obsidian border-t border-crimson/30 relative"
+      >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <!-- Datos de contacto y redes -->
+            <div class="lg:col-span-7 space-y-8">
+              <div>
+                <span
+                  class="text-xs font-bold uppercase tracking-[0.25em] text-crimson-bright"
+                  >Dónde encontrarnos</span
+                >
+                <h2
+                  class="font-horror text-3xl sm:text-4xl font-bold text-white mt-2 mb-4"
+                >
+                  Dirección, contacto y redes
+                </h2>
+                <p class="text-zinc-400 text-sm sm:text-base">
+                  Ven a disfrutar de un cóctel, fumar una shisha o grabar un
+                  vídeo viral en nuestro oscuro local. Síguenos en Instagram y
+                  TikTok para descubrir las contraseñas que dan acceso a ofertas
+                  en bebidas.
+                </p>
+              </div>
+
+              <!-- Tarjetas de información -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Dirección -->
+                <div
+                  class="p-5 rounded-2xl bg-smoky border border-zinc-800 flex items-start gap-4"
+                >
+                  <div
+                    class="w-11 h-11 rounded-xl bg-crimson/20 text-crimson-bright flex items-center justify-center shrink-0"
+                  >
+                    <i
+                      aria-hidden="true"
+                      class="fa-solid fa-location-dot text-lg"
+                    ></i>
+                  </div>
+                  <div>
+                    <h3 class="text-white font-semibold text-sm">
+                      Dirección del bar
+                    </h3>
+                    <p class="text-zinc-400 text-sm mt-1">
+                      Calle El Coronel 8<br />Los Cristianos, Tenerife
+                    </p>
+                    <a
+                      href="https://www.google.com/maps/search/?api=1&amp;query=Calle+El+Coronel+8%2C+Los+Cristianos%2C+Tenerife"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-block text-xs text-crimson-bright hover:underline mt-2"
+                    >
+                      Abrir en Google Maps →
+                    </a>
+                  </div>
+                </div>
+
+                <!-- Teléfono y correo -->
+                <div
+                  class="p-5 rounded-2xl bg-smoky border border-zinc-800 flex items-start gap-4"
+                >
+                  <div
+                    class="w-11 h-11 rounded-xl bg-eerie/20 text-eerie-glow flex items-center justify-center shrink-0"
+                  >
+                    <i
+                      aria-hidden="true"
+                      class="fa-solid fa-phone-volume text-lg"
+                    ></i>
+                  </div>
+                  <div>
+                    <h3 class="text-white font-semibold text-sm">
+                      Contacto y reservas
+                    </h3>
+                    <p class="text-zinc-400 text-sm mt-1">
+                      Teléfono:
+                      <span class="text-white">Pendiente</span><br />
+                      Correo:
+                      <span class="text-white">Pendiente</span>
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Horario -->
+                <div
+                  class="p-5 rounded-2xl bg-smoky border border-zinc-800 flex items-start gap-4 sm:col-span-2"
+                >
+                  <div
+                    class="w-11 h-11 rounded-xl bg-zinc-800 text-white flex items-center justify-center shrink-0"
+                  >
+                    <i
+                      aria-hidden="true"
+                      class="fa-regular fa-clock text-lg"
+                    ></i>
+                  </div>
+                  <div
+                    class="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+                  >
+                    <div>
+                      <h3 class="text-white font-semibold text-sm">Horario</h3>
+                      <p class="text-zinc-400 text-sm mt-0.5">
+                        De lunes a domingo:
+                        <strong class="text-white">19:00 – 02:00</strong>
+                        (viernes y sábado hasta las 03:00)
+                      </p>
+                    </div>
+                    <span
+                      class="inline-flex items-center gap-1.5 text-xs px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 w-fit"
+                    >
+                      <span
+                        class="w-1.5 h-1.5 rounded-full bg-emerald-400"
+                      ></span>
+                      Abierto hoy
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Enlaces a Instagram y TikTok -->
+              <div class="pt-2">
+                <h3
+                  class="text-sm font-semibold uppercase tracking-wider text-zinc-400 mb-4"
+                >
+                  Sigue nuestras pesadillas en las redes
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <!-- Botón de Instagram -->
+                  <a
+                    href="https://instagram.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group p-5 rounded-2xl bg-gradient-to-r from-[#833ab4]/20 via-[#fd1d1d]/20 to-[#fcb045]/20 border border-pink-500/40 hover:border-pink-400 transition-all flex items-center justify-between"
+                  >
+                    <div class="flex items-center gap-4">
+                      <div
+                        class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 flex items-center justify-center text-white text-2xl shadow-lg group-hover:scale-110 transition-transform"
+                      >
+                        <i
+                          aria-hidden="true"
+                          class="fa-brands fa-instagram"
+                        ></i>
+                      </div>
+                      <div>
+                        <span class="text-white font-bold block text-base"
+                          >Instagram</span
+                        >
+                        <span class="text-xs text-zinc-300"
+                          >Fotos y novedades</span
+                        >
+                      </div>
+                    </div>
+                    <i
+                      aria-hidden="true"
+                      class="fa-solid fa-arrow-up-right-from-square text-zinc-400 group-hover:text-white transition-colors"
+                    ></i>
+                  </a>
+
+                  <!-- Botón de TikTok -->
+                  <a
+                    href="https://tiktok.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="group p-5 rounded-2xl bg-gradient-to-r from-cyan-500/15 via-zinc-900 to-rose-500/15 border border-cyan-400/40 hover:border-cyan-300 transition-all flex items-center justify-between"
+                  >
+                    <div class="flex items-center gap-4">
+                      <div
+                        class="w-12 h-12 rounded-2xl bg-black border border-zinc-700 flex items-center justify-center text-white text-2xl shadow-lg group-hover:scale-110 transition-transform relative"
+                      >
+                        <i
+                          aria-hidden="true"
+                          class="fa-brands fa-tiktok text-cyan-400 drop-shadow-[2px_2px_0px_#fe2c55]"
+                        ></i>
+                      </div>
+                      <div>
+                        <span class="text-white font-bold block text-base"
+                          >TikTok</span
+                        >
+                        <span class="text-xs text-zinc-300"
+                          >Vídeos y espectáculos</span
+                        >
+                      </div>
+                    </div>
+                    <i
+                      aria-hidden="true"
+                      class="fa-solid fa-arrow-up-right-from-square text-zinc-400 group-hover:text-white transition-colors"
+                    ></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Formulario de reserva rápida -->
+            <div class="lg:col-span-5">
+              <div
+                class="rounded-3xl bg-smoky border border-crimson/40 p-6 sm:p-8 shadow-2xl"
+              >
+                <div class="flex items-center gap-3 mb-6">
+                  <div
+                    class="w-10 h-10 rounded-xl bg-crimson/20 text-crimson-bright flex items-center justify-center"
+                  >
+                    <i aria-hidden="true" class="fa-solid fa-chair"></i>
+                  </div>
+                  <div>
+                    <h3 class="font-horror text-xl text-white">
+                      Reserva rápida
+                    </h3>
+                    <p class="text-xs text-zinc-400">
+                      Asegúrate un sitio en una mesa o en la zona VIP
+                    </p>
+                  </div>
+                </div>
+
+                <form id="inline-reservation-form" class="space-y-4">
+                  <div>
+                    <label
+                      for="inline-name"
+                      class="block text-xs font-medium text-zinc-400 mb-1"
+                      >Tu nombre *</label
+                    >
+                    <input
+                      id="inline-name"
+                      type="text"
+                      required
+                      placeholder="P. ej., Ana García"
+                      class="w-full px-4 py-3 rounded-xl bg-obsidian border border-zinc-800 text-white text-sm focus:outline-none focus:border-crimson-bright transition-colors"
+                    />
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label
+                        for="inline-date"
+                        class="block text-xs font-medium text-zinc-400 mb-1"
+                        >Fecha *</label
+                      >
+                      <input
+                        id="inline-date"
+                        type="date"
+                        required
+                        class="w-full px-4 py-3 rounded-xl bg-obsidian border border-zinc-800 text-white text-sm focus:outline-none focus:border-crimson-bright transition-colors"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        for="inline-time"
+                        class="block text-xs font-medium text-zinc-400 mb-1"
+                        >Hora *</label
+                      >
+                      <input
+                        id="inline-time"
+                        type="time"
+                        value="20:00"
+                        required
+                        class="w-full px-4 py-3 rounded-xl bg-obsidian border border-zinc-800 text-white text-sm focus:outline-none focus:border-crimson-bright transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <label
+                        for="inline-party"
+                        class="block text-xs font-medium text-zinc-400 mb-1"
+                        >Número de personas *</label
+                      >
+                      <select
+                        id="inline-party"
+                        class="w-full px-4 py-3 rounded-xl bg-obsidian border border-zinc-800 text-white text-sm focus:outline-none focus:border-crimson-bright"
+                      >
+                        <option value="2">2 personas</option>
+                        <option value="3-4">3–4 personas</option>
+                        <option value="5-6">5–6 personas</option>
+                        <option value="7+">7 o más personas (grupo)</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label
+                        for="inline-phone"
+                        class="block text-xs font-medium text-zinc-400 mb-1"
+                        >Teléfono *</label
+                      >
+                      <input
+                        id="inline-phone"
+                        type="tel"
+                        required
+                        placeholder="+34"
+                        class="w-full px-4 py-3 rounded-xl bg-obsidian border border-zinc-800 text-white text-sm focus:outline-none focus:border-crimson-bright"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      for="inline-note"
+                      class="block text-xs font-medium text-zinc-400 mb-1"
+                      >Observaciones (shisha o reservado VIP)</label
+                    >
+                    <textarea
+                      id="inline-note"
+                      rows="2"
+                      placeholder="P. ej., shisha Dark Mist y reservado de Jason"
+                      class="w-full px-4 py-3 rounded-xl bg-obsidian border border-zinc-800 text-white text-sm focus:outline-none focus:border-eerie-glow transition-colors"
+                    ></textarea>
+                  </div>
+
+                  <button
+                    type="submit"
+                    class="w-full py-3.5 rounded-xl bg-gradient-to-r from-crimson to-crimson-dark hover:from-crimson-bright hover:to-crimson text-white font-semibold text-sm shadow-lg shadow-crimson/30 transition-all cursor-pointer"
+                  >
+                    Enviar reserva
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="bg-[#060608] border-t border-zinc-900 py-10">
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4"
+      >
+        <div class="flex items-center gap-2.5">
+          <i
+            aria-hidden="true"
+            class="fa-solid fa-skull text-crimson-bright"
+          ></i>
+          <span class="font-horror text-white font-bold tracking-wider"
+            >BAR EL INFIERNO</span
+          >
+        </div>
+        <p class="text-xs text-zinc-500 text-center">
+          © 2026 Bar El Infierno. Todos los derechos reservados. Entrada para
+          mayores de 18 años.
+        </p>
+        <div class="flex items-center gap-4">
+          <a
+            href="https://instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram"
+            class="w-9 h-9 rounded-full bg-zinc-900 hover:bg-pink-600 text-zinc-400 hover:text-white flex items-center justify-center transition-colors"
+          >
+            <i aria-hidden="true" class="fa-brands fa-instagram"></i>
+          </a>
+          <a
+            href="https://tiktok.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="TikTok"
+            class="w-9 h-9 rounded-full bg-zinc-900 hover:bg-cyan-600 text-zinc-400 hover:text-white flex items-center justify-center transition-colors"
+          >
+            <i aria-hidden="true" class="fa-brands fa-tiktok"></i>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Diálogo de reserva -->
+    <dialog
+      id="reservation-modal"
+      aria-labelledby="reservation-title"
+      class="m-auto w-[calc(100%-2rem)] max-w-md max-h-[calc(100dvh-2rem)] rounded-3xl bg-smoky border border-crimson/50 text-zinc-200 shadow-2xl backdrop:bg-black/80 backdrop:backdrop-blur-sm"
+    >
+      <div class="relative p-6 sm:p-8">
+        <button
+          type="button"
+          data-close-reservation
+          aria-label="Cerrar"
+          class="absolute top-5 right-5 w-9 h-9 rounded-full bg-zinc-900 text-zinc-400 hover:text-white flex items-center justify-center cursor-pointer"
+        >
+          <i aria-hidden="true" class="fa-solid fa-xmark"></i>
+        </button>
+
+        <h2 id="reservation-title" class="font-horror text-2xl text-white mb-1">
+          Reserva de mesa
+        </h2>
+        <p class="text-xs text-zinc-400 mb-6">
+          Rellena los datos y prueba a hacer una reserva en esta demostración.
+        </p>
+
+        <form id="modal-reservation-form" class="space-y-4">
+          <div>
+            <label
+              for="modal-name"
+              class="block text-xs font-medium text-zinc-400 mb-1"
+              >Nombre *</label
+            >
+            <input
+              id="modal-name"
+              autofocus
+              type="text"
+              required
+              placeholder="Tu nombre"
+              class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-zinc-800 text-white text-sm focus:outline-none focus:border-crimson-bright"
+            />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label
+                for="modal-date"
+                class="block text-xs font-medium text-zinc-400 mb-1"
+                >Fecha *</label
+              >
+              <input
+                id="modal-date"
+                type="date"
+                required
+                class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-zinc-800 text-white text-sm focus:outline-none focus:border-crimson-bright"
+              />
+            </div>
+            <div>
+              <label
+                for="modal-time"
+                class="block text-xs font-medium text-zinc-400 mb-1"
+                >Hora *</label
+              >
+              <input
+                id="modal-time"
+                type="time"
+                value="21:00"
+                required
+                class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-zinc-800 text-white text-sm focus:outline-none focus:border-crimson-bright"
+              />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label
+                for="modal-party"
+                class="block text-xs font-medium text-zinc-400 mb-1"
+                >Número de personas</label
+              >
+              <select
+                id="modal-party"
+                class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-zinc-800 text-white text-sm"
+              >
+                <option value="2">2 personas</option>
+                <option value="4">3–4 personas</option>
+                <option value="6">5–6 personas</option>
+                <option value="8">7 o más personas</option>
+              </select>
+            </div>
+            <div>
+              <label
+                for="modal-phone"
+                class="block text-xs font-medium text-zinc-400 mb-1"
+                >Teléfono *</label
+              >
+              <input
+                id="modal-phone"
+                type="tel"
+                required
+                placeholder="+34"
+                class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-zinc-800 text-white text-sm focus:outline-none focus:border-crimson-bright"
+              />
+            </div>
+          </div>
+          <div>
+            <label
+              for="modal-note-input"
+              class="block text-xs font-medium text-zinc-400 mb-1"
+              >Observaciones o peticiones</label
+            >
+            <input
+              id="modal-note-input"
+              type="text"
+              placeholder="P. ej., shisha y mesa VIP"
+              class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-zinc-800 text-white text-sm focus:outline-none focus:border-eerie-glow"
+            />
+          </div>
+          <button
+            type="submit"
+            class="w-full py-3 rounded-xl bg-crimson hover:bg-crimson-bright text-white font-semibold text-sm shadow-lg shadow-crimson/30 transition-all cursor-pointer"
+          >
+            Confirmar reserva
+          </button>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- Aviso de confirmación -->
+    <div
+      id="toast-notification"
+      role="status"
+      class="fixed bottom-6 right-6 z-50 hidden max-w-sm rounded-2xl bg-zinc-900 border border-emerald-500/50 p-4 shadow-2xl items-start gap-3"
+    >
+      <div
+        class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5"
+      >
+        <i aria-hidden="true" class="fa-solid fa-check"></i>
+      </div>
+      <div>
+        <p class="text-white font-semibold text-sm">
+          Reserva de prueba completada
+        </p>
+        <p class="text-xs text-zinc-400 mt-1">
+          Los datos de la demostración se quedan en tu navegador.
+        </p>
+      </div>
+    </div>
+
+    <script src="./js/main.js" defer></script>
+  </body>
+</html>

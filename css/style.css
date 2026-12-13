@@ -1,0 +1,124 @@
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0c;
+}
+::-webkit-scrollbar-thumb {
+  background: #4c1d95;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b91c1c;
+}
+
+/* Animación de humo */
+.smoke-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.smoke-particle {
+  position: absolute;
+  bottom: -150px;
+  background: radial-gradient(
+    circle,
+    rgba(168, 85, 247, 0.14) 0%,
+    rgba(185, 28, 28, 0.08) 40%,
+    rgba(10, 10, 12, 0) 70%
+  );
+  border-radius: 50%;
+  filter: blur(35px);
+  animation: riseSmoke linear infinite;
+  opacity: 0;
+}
+
+.smoke-white {
+  background: radial-gradient(
+    circle,
+    rgba(228, 228, 231, 0.12) 0%,
+    rgba(126, 34, 206, 0.06) 50%,
+    rgba(10, 10, 12, 0) 75%
+  );
+}
+
+@keyframes riseSmoke {
+  0% {
+    transform: translateY(0) scale(0.8) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.7;
+  }
+  70% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-110vh) scale(2.2) rotate(45deg);
+    opacity: 0;
+  }
+}
+
+/* Parpadeo de neón */
+@keyframes neonFlicker {
+  0%,
+  19%,
+  21%,
+  23%,
+  25%,
+  54%,
+  56%,
+  100% {
+    text-shadow:
+      0 0 7px rgba(220, 38, 38, 0.8),
+      0 0 20px rgba(220, 38, 38, 0.6),
+      0 0 42px rgba(126, 34, 206, 0.6);
+  }
+  20%,
+  24%,
+  55% {
+    text-shadow: none;
+    opacity: 0.85;
+  }
+}
+
+.neon-text-red {
+  animation: neonFlicker 6s infinite alternate;
+}
+
+.neon-border-purple {
+  box-shadow:
+    0 0 15px rgba(126, 34, 206, 0.35),
+    inset 0 0 10px rgba(126, 34, 206, 0.2);
+}
+
+.neon-border-red:hover {
+  box-shadow:
+    0 0 20px rgba(220, 38, 38, 0.45),
+    inset 0 0 12px rgba(220, 38, 38, 0.2);
+}
+
+/* Animación flotante de los personajes */
+@keyframes floatEerie {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.float-eerie {
+  animation: floatEerie 4s ease-in-out infinite;
+}
+
+/* Efecto de cristal en la navegación */
+.glass-nav {
+  background: rgba(10, 10, 12, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(185, 28, 28, 0.25);
+}
