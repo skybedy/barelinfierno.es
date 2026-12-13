@@ -12,7 +12,7 @@ import (
 	"time"
 )
 
-//go:embed templates/*.html content/*.json static/css/* static/js/* static/images/*
+//go:embed templates/*.html content/*.json static/css/* static/images/*
 var files embed.FS
 
 type Drink struct {
@@ -129,7 +129,7 @@ func newHandler() http.Handler {
 		contents[lang] = c
 	}
 	templates := map[string]*template.Template{}
-	for _, variant := range []string{"a", "b", "c", "index", "login"} {
+	for _, variant := range []string{"index", "login"} {
 		t, err := template.ParseFS(files, "templates/"+variant+".html")
 		if err != nil {
 			log.Fatal(err)
@@ -153,30 +153,11 @@ func newHandler() http.Handler {
 			log.Print(err)
 		}
 	})
-	for _, variant := range []string{"a", "b", "c"} {
-		v := variant
-		mux.HandleFunc("GET /preview/"+v, func(w http.ResponseWriter, r *http.Request) {
-			lang := r.URL.Query().Get("lang")
-			if lang != "es" {
-				lang = "en"
-			}
-			other := "es"
-			if lang == "es" {
-				other = "en"
-			}
-			c := contents[lang]
-			p := Page{Content: c, OtherLang: other, Path: "/preview/" + v, Canonical: "https://barelinfierno.es/preview/" + v, Title: "Bar El Infierno | Cocktails in Los Cristianos", Description: "Horror, steampunk and creative cocktails in Los Cristianos, Tenerife."}
-			if lang == "es" {
-				p.Title = "Bar El Infierno | Cócteles en Los Cristianos"
-				p.Description = "Terror, steampunk y cócteles creativos en Los Cristianos, Tenerife."
-			}
-			w.Header().Set("Content-Type", "text/html; charset=utf-8")
-			w.Header().Set("X-Robots-Tag", "noindex, nofollow")
-			if err := templates[v].Execute(w, p); err != nil {
-				log.Print(err)
-			}
-		})
-	}
+	mux.HandleFunc("GET /preview/{variant}", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("X-Robots-Tag", "noindex, nofollow")
+		http.Error(w, "Design preview removed", http.StatusGone)
+	})
+
 	return securityHeaders(previewGate(mux, contents, templates["login"]))
 }
 func securityHeaders(next http.Handler) http.Handler {

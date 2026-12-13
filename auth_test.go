@@ -50,7 +50,7 @@ func TestPreviewFormLogin(t *testing.T) {
 		t.Fatal("secure session cookie missing")
 	}
 	page := request(http.MethodGet, "/preview/c?lang=es", "", cookies[0])
-	if page.Code != http.StatusOK || !strings.Contains(page.Body.String(), "ES TUYA.") {
+	if page.Code != http.StatusGone || !strings.Contains(page.Body.String(), "Design preview removed") {
 		t.Fatal("authenticated preview failed")
 	}
 	photo := request(http.MethodGet, "/static/images/terrace.webp", "", cookies[0])

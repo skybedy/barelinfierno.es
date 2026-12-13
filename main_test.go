@@ -13,13 +13,7 @@ func TestPreviewRoutes(t *testing.T) {
 		path string
 		want []string
 	}{
-		{"/", []string{"Three ways into", "/preview/a", "/preview/b", "/preview/c"}},
-		{"/preview/a", []string{"A different kind of night.", "/static/images/steampunk.webp", "lang=es"}},
-		{"/preview/a?lang=es", []string{"Una noche diferente.", "Cócteles", "lang=en"}},
-		{"/preview/b", []string{"A different kind of night.", "DRINKS", "/static/images/terrace.webp"}},
-		{"/preview/b?lang=es", []string{"Una noche diferente.", "CON CARÁCTER.", "lang=en"}},
-		{"/preview/c", []string{"A different kind of night.", "c-page", "lang=es"}},
-		{"/preview/c?lang=es", []string{"Una noche diferente.", "c-page", "lang=en"}},
+		{"/", []string{"El Infierno", "Los diseños anteriores se han retirado."}},
 	}
 	for _, tc := range cases {
 		t.Run(tc.path, func(t *testing.T) {

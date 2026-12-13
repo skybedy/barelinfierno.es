@@ -11,10 +11,7 @@
 <body>
   <a class="skip" href="#main">{{if eq .Hero.Lang "es"}}Saltar al contenido{{else}}Skip to content{{end}}</a>
   <header class="site-header">
-    <a class="brand" href="{{.HomeURL}}" aria-label="El Infierno">
-      <span class="brand-mark" aria-hidden="true">E<span>I</span></span>
-      <span class="brand-name">EL INFIERNO<small>LOS CRISTIANOS · TENERIFE</small></span>
-    </a>
+    <a href="{{.HomeURL}}">El Infierno</a>
     <nav aria-label="{{if eq .Hero.Lang "es"}}Navegación{{else}}Navigation{{end}}">
       <a href="#story">{{if eq .Hero.Lang "es"}}El bar{{else}}The bar{{end}}</a>
       <a href="#menu">{{if eq .Hero.Lang "es"}}La carta{{else}}Menu{{end}}</a>
@@ -24,11 +21,9 @@
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-inner">
-        <p class="eyebrow"><span class="ember" aria-hidden="true"></span>{{.Hero.Eyebrow}}</p>
+        <p class="eyebrow">{{.Hero.Eyebrow}}</p>
         <h1 id="hero-title">{{.Hero.Title}}</h1>
-        <div class="hero-line" aria-hidden="true"></div>
         <p class="hero-intro">{{.Hero.Intro}}</p>
         <div class="hero-actions">
           {{if .Hero.PrimaryText}}<a class="button button-primary" href="{{.Hero.PrimaryURL}}">{{.Hero.PrimaryText}} <span aria-hidden="true">↗</span></a>{{end}}
@@ -39,7 +34,6 @@
     {{$root := .}}
     {{range .Sections}}
     <section class="content-section section-{{.Code}}" id="{{.Code}}" aria-labelledby="heading-{{.Code}}">
-      <div class="section-ornament" aria-hidden="true"><span></span><i></i></div>
       <div class="section-copy">
         <p class="eyebrow">{{.Eyebrow}}</p>
         <h2 id="heading-{{.Code}}">{{.Title}}</h2>
@@ -47,7 +41,6 @@
       </div>
       {{if .Features}}<div class="feature-grid">{{range .Features}}
         <article class="feature-card">
-          <span class="feature-icon" aria-hidden="true">✦</span>
           <h3>{{.Title}}</h3>
           <p>{{.Body}}</p>
         </article>
