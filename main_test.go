@@ -9,11 +9,30 @@ import (
 
 func TestPreviewRoutes(t *testing.T) {
 	h := newHandler()
+	r := httptest.NewRecorder()
+	h.ServeHTTP(r, httptest.NewRequest(http.MethodGet, "/", nil))
+	if r.Code != http.StatusOK {
+		t.Fatalf("status %d: %s", r.Code, r.Body.String())
+	}
+	if r.Header().Get("X-Robots-Tag") != "noindex, nofollow" {
+		t.Fatal("preview must stay unindexed")
+	}
+	for _, want := range []string{"Bar El Infierno", `<html lang="es"`, "./css/style.css", "./js/main.js"} {
+		if !strings.Contains(r.Body.String(), want) {
+			t.Errorf("missing %q", want)
+		}
+	}
+	if strings.Contains(r.Body.String(), "images.myguide-cdn.com") {
+		t.Error("remote image URL found")
+	}
+
 	cases := []struct {
-		path string
-		want []string
+		path        string
+		contentType string
+		content     string
 	}{
-		{"/", []string{"El Infierno", "Los diseños anteriores se han retirado."}},
+		{"/css/style.css", "text/css", ".neon-text-red"},
+		{"/js/main.js", "javascript", "createSmokeEffect"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.path, func(t *testing.T) {
@@ -22,16 +41,11 @@ func TestPreviewRoutes(t *testing.T) {
 			if r.Code != http.StatusOK {
 				t.Fatalf("status %d: %s", r.Code, r.Body.String())
 			}
-			if r.Header().Get("X-Robots-Tag") != "noindex, nofollow" {
-				t.Fatal("preview must stay unindexed")
+			if got := r.Header().Get("Content-Type"); !strings.Contains(got, tc.contentType) {
+				t.Errorf("unexpected MIME type %q", got)
 			}
-			for _, want := range tc.want {
-				if !strings.Contains(r.Body.String(), want) {
-					t.Errorf("missing %q", want)
-				}
-			}
-			if strings.Contains(r.Body.String(), "images.myguide-cdn.com") {
-				t.Error("remote image URL found")
+			if !strings.Contains(r.Body.String(), tc.content) {
+				t.Errorf("missing %q", tc.content)
 			}
 		})
 	}

@@ -1,7 +1,9 @@
 package main
 
 import (
+	"crypto/sha256"
 	"embed"
+	"encoding/base64"
 	"encoding/json"
 	"html/template"
 	"io/fs"
@@ -12,7 +14,7 @@ import (
 	"time"
 )
 
-//go:embed templates/*.html content/*.json static/css/* static/images/*
+//go:embed index.html css/style.css js/main.js templates/login.html content/*.json static/css/* static/images/*
 var files embed.FS
 
 type Drink struct {
@@ -128,37 +130,52 @@ func newHandler() http.Handler {
 		}
 		contents[lang] = c
 	}
-	templates := map[string]*template.Template{}
-	for _, variant := range []string{"index", "login"} {
-		t, err := template.ParseFS(files, "templates/"+variant+".html")
-		if err != nil {
-			log.Fatal(err)
-		}
-		templates[variant] = t
+	loginTemplate, err := template.ParseFS(files, "templates/login.html")
+	if err != nil {
+		log.Fatal(err)
 	}
+	rawPage, err := files.ReadFile("index.html")
+	if err != nil {
+		log.Fatal(err)
+	}
+	page := string(rawPage)
+	// The standalone HTML has one inline script, the Tailwind configuration.
+	_, afterScriptTag, _ := strings.Cut(page, "<script>")
+	config, _, found := strings.Cut(afterScriptTag, "</script>")
+	if !found {
+		log.Fatal("missing inline Tailwind configuration in index.html")
+	}
+	configHash := sha256.Sum256([]byte(config))
+	designPolicy := strings.Join([]string{
+		"default-src 'self'",
+		"script-src 'self' https://cdn.tailwindcss.com 'sha256-" + base64.StdEncoding.EncodeToString(configHash[:]) + "'",
+		"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com",
+		"font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com",
+		"base-uri 'self'",
+		"object-src 'none'",
+	}, "; ")
 	staticFS, err := fs.Sub(files, "static")
 	if err != nil {
 		log.Fatal(err)
 	}
 	mux := http.NewServeMux()
 	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.FS(staticFS))))
-	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path != "/" {
-			http.NotFound(w, r)
-			return
-		}
+	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Robots-Tag", "noindex, nofollow")
-		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		if err := templates["index"].Execute(w, nil); err != nil {
-			log.Print(err)
-		}
+		w.Header().Set("Content-Security-Policy", designPolicy)
+		http.ServeContent(w, r, "index.html", time.Time{}, strings.NewReader(page))
 	})
+	for _, asset := range []string{"css/style.css", "js/main.js"} {
+		mux.HandleFunc("GET /"+asset, func(w http.ResponseWriter, r *http.Request) {
+			http.ServeFileFS(w, r, files, asset)
+		})
+	}
 	mux.HandleFunc("GET /preview/{variant}", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Robots-Tag", "noindex, nofollow")
 		http.Error(w, "Design preview removed", http.StatusGone)
 	})
 
-	return securityHeaders(previewGate(mux, contents, templates["login"]))
+	return securityHeaders(previewGate(mux, contents, loginTemplate))
 }
 func securityHeaders(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

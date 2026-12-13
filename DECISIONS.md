@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-13 — Španělská předloha jako místní úvodní stránka
+
+Kořenový Go server obsluhuje španělskou předlohu na `/` a její CSS a JS na relativních cestách. Na místním portu 8081 tak nahradila oznámení o zrušených návrzích. Stávající přihlášení chrání stránku i soubory předlohy, když je zapnuté. Aplikace Go/SQLite na portu 8090 zatím používá vlastní šablonu.
+
 ## 2026-12-13 — Přímý převod předlohy do španělštiny
 
 Uživatel určil dodaný export jako základ designu i obsahu. První převod zachovává strukturu a přímo překládá českou předlohu, přejmenovává bar a používá pracovní adresu z projektových podkladů. Ukázkové ceny zůstávají v českých korunách. Fiktivní kontakty původního baru byly odebrány.

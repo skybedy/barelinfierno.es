@@ -1,6 +1,14 @@
 # Bar El Infierno
 
-The new bilingual Go and SQLite application is being built in `cmd/elinfierno` and `internal/newsite`. See [ARCHITECTURE.md](ARCHITECTURE.md) and [DESIGN_PROPOSAL.md](DESIGN_PROPOSAL.md). All previous graphic designs were cancelled on 2026-12-13; the next design awaits user-supplied HTML and styles.
+The new bilingual Go and SQLite application is being built in `cmd/elinfierno` and `internal/newsite`. See [ARCHITECTURE.md](ARCHITECTURE.md) and [DESIGN_PROPOSAL.md](DESIGN_PROPOSAL.md). The root Go command serves the Spanish design from the supplied HTML.
+
+## Local Spanish design preview
+
+```sh
+ADDR=127.0.0.1:8081 GODEBUG=goindex=0 go run .
+```
+
+Open `http://localhost:8081/`. The server embeds [index.html](index.html), [css/style.css](css/style.css) and [js/main.js](js/main.js). Restart it after editing those files. Preview authentication applies when configured.
 
 ## New site in progress
 
@@ -14,9 +22,9 @@ The new app currently covers the editable hero, SEO text, five editable sections
 
 ## Retired legacy previews
 
-The local A/B/C templates and styles were removed on 2026-12-13 at the user's request. The root Go command retains authentication and source content; `/` shows a plain retirement notice and `/preview/{variant}` returns 410. Source photos remain for private review. The deployed protected preview has not been changed.
+The local A/B/C templates and styles were removed on 2026-12-13 at the user's request. The root Go command retains authentication and source content. The old routes `/preview/{variant}` return 410 after authentication. Source photos remain for private review. The deployed protected preview has not been changed.
 
-The new site's previous visual design was also removed. It now renders a neutral content skeleton with usable editing forms, pending HTML and styles from the user. Run `npm run css:build` to rebuild the legacy login's minimal stylesheet.
+The SQLite application at port 8090 renders a neutral content skeleton with usable editing forms. Run `npm run css:build` to rebuild the preview login's minimal stylesheet.
 
 ## Checks
 

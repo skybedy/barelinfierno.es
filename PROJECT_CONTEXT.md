@@ -4,6 +4,8 @@ Bar El Infierno is a horror and steampunk themed cocktail bar. The new goal is a
 
 The new application is in `cmd/elinfierno` and `internal/newsite`. It serves Spanish and English hero and section content from SQLite, with authenticated editing forms, visibility controls and basic SEO fields. Commit `d188d66` adds fuller ES/EN copy, known drink names without invented prices, editable feature cards, contact details and weekly opening hours. It is local and marked `noindex`. The current local preview runs through Compose on `127.0.0.1:8090`. The legacy app still lives at the root and remains deployed as the previously authorized protected preview. See [README.md](README.md) for running the new app.
 
+The local root Go command embeds the Spanish design and serves it at [localhost:8081](http://localhost:8081/) when started with `ADDR=127.0.0.1:8081`. Its existing preview authentication protects the page and its design assets when configured. The VPS has not been updated.
+
 Codex and Antigravity share the local project memory. See [TODO.md](TODO.md) for the current handoff and [START_NEW_CODEX_CHAT.md](START_NEW_CODEX_CHAT.md) for the opening prompt for either tool.
 
 ## Legacy prototype

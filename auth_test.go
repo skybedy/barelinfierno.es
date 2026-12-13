@@ -33,6 +33,11 @@ func TestPreviewFormLogin(t *testing.T) {
 	if start.Code != http.StatusSeeOther || !strings.Contains(start.Header().Get("Location"), "/login?next=") {
 		t.Fatalf("unexpected redirect: %d %q", start.Code, start.Header().Get("Location"))
 	}
+	for _, path := range []string{"/", "/css/style.css", "/js/main.js"} {
+		if blocked := request(http.MethodGet, path, "", nil); blocked.Code != http.StatusSeeOther {
+			t.Errorf("%s exposed without login: %d", path, blocked.Code)
+		}
+	}
 	login := request(http.MethodGet, start.Header().Get("Location"), "", nil)
 	if login.Code != http.StatusOK || !strings.Contains(login.Body.String(), "Vista privada") {
 		t.Fatal("Spanish login page missing")
@@ -48,6 +53,10 @@ func TestPreviewFormLogin(t *testing.T) {
 	cookies := success.Result().Cookies()
 	if len(cookies) != 1 || !cookies[0].HttpOnly || !cookies[0].Secure {
 		t.Fatal("secure session cookie missing")
+	}
+	home := request(http.MethodGet, "/", "", cookies[0])
+	if home.Code != http.StatusOK || !strings.Contains(home.Body.String(), "Bar El Infierno") {
+		t.Fatal("authenticated static design failed")
 	}
 	page := request(http.MethodGet, "/preview/c?lang=es", "", cookies[0])
 	if page.Code != http.StatusGone || !strings.Contains(page.Body.String(), "Design preview removed") {
