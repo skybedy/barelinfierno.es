@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-13 — Dva jazyky a orientační ceny v eurech
+
+Chráněná předloha nabízí španělštinu na `/` a samostatný anglický obsah na `/en/`. Přepínač je v hlavičce obou stránek. Původní ukázkové ceny jsou přepočtené z CZK na EUR a zaokrouhlené na nejbližších 0,50 €. [Referenční kurz ECB z 11. 12. 2026](https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261211.pdf#page=1)
+
 ## 2026-12-13 — Španělská předloha jako místní úvodní stránka
 
 Kořenový Go server obsluhuje španělskou předlohu na `/` a její CSS a JS na relativních cestách. Na místním portu 8081 tak nahradila oznámení o zrušených návrzích. Stávající přihlášení chrání stránku i soubory předlohy, když je zapnuté. Aplikace Go/SQLite na portu 8090 zatím používá vlastní šablonu.

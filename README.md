@@ -1,14 +1,14 @@
 # Bar El Infierno
 
-The new bilingual Go and SQLite application is being built in `cmd/elinfierno` and `internal/newsite`. See [ARCHITECTURE.md](ARCHITECTURE.md) and [DESIGN_PROPOSAL.md](DESIGN_PROPOSAL.md). The root Go command serves the Spanish design from the supplied HTML.
+The new bilingual Go and SQLite application is being built in `cmd/elinfierno` and `internal/newsite`. See [ARCHITECTURE.md](ARCHITECTURE.md) and [DESIGN_PROPOSAL.md](DESIGN_PROPOSAL.md). The root Go command serves the Spanish and English versions of the supplied design.
 
-## Local Spanish design preview
+## Local bilingual design preview
 
 ```sh
 ADDR=127.0.0.1:8081 GODEBUG=goindex=0 go run .
 ```
 
-Open `http://localhost:8081/`. The server embeds [index.html](index.html), [css/style.css](css/style.css) and [js/main.js](js/main.js). Restart it after editing those files. Preview authentication applies when configured.
+Open `http://localhost:8081/` for Spanish or `http://localhost:8081/en/` for English. The language switch links the embedded [Spanish](index.html) and [English](en/index.html) pages. They share [css/style.css](css/style.css) and [js/main.js](js/main.js). Restart the server after editing those files. Preview authentication applies when configured.
 
 ## New site in progress
 

@@ -4,7 +4,7 @@ Research date: 2026-12-11. This is a private design prototype. Public availabili
 
 ## Historical visual reference (cancelled 2026-12-13)
 
-On 2026-12-12 the user supplied nine desktop screenshots of a Czech Nocturne horror and shisha bar design. Business details, sample copy, character names and imagery in them are unverified for Bar El Infierno. The screenshots are conversation attachments. The earlier screenshot-based proposal was cancelled. On 2026-12-13 the user supplied a Gemini Canvas HTML export as the basis for both design and content. The cleaned Spanish translation is in [index.html](index.html). Its working Tenerife address comes from the business sources below. Its menu, prices and hours come from the Czech demo and are unverified for Bar El Infierno.
+On 2026-12-12 the user supplied nine desktop screenshots of a Czech Nocturne horror and shisha bar design. Business details, sample copy, character names and imagery in them are unverified for Bar El Infierno. The screenshots are conversation attachments. The earlier screenshot-based proposal was cancelled. On 2026-12-13 the user supplied a Gemini Canvas HTML export as the basis for both design and content. The cleaned Spanish and English translations are in [index.html](index.html) and [en/index.html](en/index.html). Their working Tenerife address comes from the business sources below. Their menu, EUR-converted prices and hours come from the Czech demo and are unverified for Bar El Infierno.
 
 ## Business information
 
