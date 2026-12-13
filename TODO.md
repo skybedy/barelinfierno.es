@@ -2,25 +2,24 @@
 
 ## Předání mezi relacemi
 
-- **12. 12. 2026.** Uživatel schválil pokračování podle [ARCHITECTURE.md](ARCHITECTURE.md) a [DESIGN_PROPOSAL.md](DESIGN_PROPOSAL.md) a výslovně povolil průběžné místní commity. Výchozí prototyp a dokumentace jsou v commitu `03ce2f8`. A/B/C zůstávají historickým prototypem.
-- **Rozpracováno.** Commity `03ce2f8`, `369c659`, `eb5e9b3` a `d188d66` obsahují výchozí stav, základ nové aplikace, editovatelné sekce a bohatší ES/EN obsah inspirovaný referenčními screenshoty. Stránka ukazuje pět názvů nápojů bez cen, tři editovatelné karty o baru, čtyři karty galerie, kontakty a týdenní otevírací dobu. Uživatel upozornil, že první verze obsahu neodpovídala referencím, a toto je první oprava. Nová aplikace se nenasazovala.
-- **Kontroly.** `GODEBUG=goindex=0 GOPROXY=off GOSUMDB=off go test ./...` a `git diff --check` prošly. HTML bylo vykresleno přes `httptest` a prohlédnuto v desktopovém Chromiu ze souboru v `/tmp`. Aktuální `docker compose build --pull=false` prošel. Lokální server vrátil 200 pro ES a EN a obsahoval očekávané názvy a karty.
-- **Provozní stav.** Aktuální náhled běží přes Docker Compose na `127.0.0.1:8090`. Datový svazek `barelinfiernoes_site_data` zůstává na počítači. Starý zákaznický náhled na VPS běží odděleně.
-- **Další krok.** Dle odpovědi uživatele rozhodnout, zda jsou shisha a rezervace jen součástí inspirace, nebo požadovaným obsahem. Zavést skutečnou galerii a správu médií, události a výjimky v otevírací době. Před publikací ověřit názvy nápojů, obsah a práva k fotografiím.
-- **Podklady.** Originály screenshotů byly zobrazeny v chatu Codexu. V repozitáři je jejich slovní rozbor. Pokud je potřeba prohlédnout originály i v Antigravity, přiložit je tam jako soubory.
+- **13. 12. 2026 — změna zadání.** Uživatel zrušil veškeré dosavadní grafické návrhy. Nový vzhled dodá jako HTML včetně stylů. Nepokračovat podle Nocturne ani navrhovat náhradní vzhled před dodáním HTML.
+- **Hotovo.** Lokální šablony A/B/C a jejich CSS/JS odstraněny, porovnávací stránka nahrazena prostým oznámením, staré trasy vracejí 410 za stávajícím přihlášením. Nový web má neutrální obsahovou kostru bez původních dekorací a značky. Go/SQLite, editace, samostatné ES/EN texty, fotografie a data zachovány.
+- **Provozní stav.** Na VPS se nic nenasazovalo; chráněný zákaznický náhled zůstává beze změny. Dříve spuštěný Compose může stále obsahovat předchozí obraz; v tomto kroku se nepřestavoval ani nerestartoval. Na výslovný pokyn uživatele jsou změny uloženy do místních commitů: odstranění návrhů v `b29a56b`, aktualizace projektové paměti v navazujícím dokumentačním commitu. Push ani nasazení nebyly provedeny.
+- **Kontroly.** `GODEBUG=goindex=0 go test ./...`, `npm run css:build` a `git diff --check` prošly. Diff zkontrolován.
+- **Další autorizovaný krok.** Po dodání HTML použít jeho strukturu a styly jako základ nového designu, napojit na existující obsah a administraci. Do té doby čekat na podklad.
 
 ## Architecture review
 
 - [x] Inspect the existing repository and prepare [the architecture proposal](ARCHITECTURE.md).
 - [x] User authorized implementation based on the architecture and visual proposal.
 - [x] Review all nine supplied reference screenshots and document the proposed visual direction in [DESIGN_PROPOSAL.md](DESIGN_PROPOSAL.md).
-- [x] User authorized the visual proposal as a working direction.
+- [ ] Nový vizuální základ: čeká se na HTML se styly od uživatele; předchozí směr zrušen 13. 12. 2026.
 - [ ] Obtain the customer's logo, authoritative copy, drinks and prices, current hours, contact details and photo permissions.
 
 ## After architecture approval
 
 - [x] Implement the first end-to-end editable ES/EN section with Go, SQLite and local Compose.
-- [ ] Replace the rejected local A/B/C designs as part of the new site. Preserve relevant documented sources.
+- [x] Remove rejected local A/B/C designs; preserve sources and backend.
 - [ ] Complete drinks, hours, contacts, media and events. Drinks, weekly hours and contacts have a working model and editor but are awaiting review and commit. Follow the stages in `ARCHITECTURE.md`.
 - [ ] Produce the approved responsive public design and verify language fallbacks, SEO, accessibility and editor usability.
 

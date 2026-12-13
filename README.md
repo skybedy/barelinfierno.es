@@ -1,6 +1,6 @@
 # Bar El Infierno
 
-The new bilingual Go and SQLite application is being built in `cmd/elinfierno` and `internal/newsite`. See [ARCHITECTURE.md](ARCHITECTURE.md) and [DESIGN_PROPOSAL.md](DESIGN_PROPOSAL.md). The old A/B/C preview is preserved below for historical reference.
+The new bilingual Go and SQLite application is being built in `cmd/elinfierno` and `internal/newsite`. See [ARCHITECTURE.md](ARCHITECTURE.md) and [DESIGN_PROPOSAL.md](DESIGN_PROPOSAL.md). All previous graphic designs were cancelled on 2026-12-13; the next design awaits user-supplied HTML and styles.
 
 ## New site in progress
 
@@ -12,29 +12,11 @@ Open `http://127.0.0.1:8090/` for Spanish, `/en/` for English. The first editing
 
 The new app currently covers the editable hero, SEO text, five editable sections, feature cards, a menu with categories and shared EUR prices, contact details and weekly opening hours. The initial menu shows five names from the earlier source register without prices or ingredient claims. Section visibility is shared between languages, while each language's text is edited separately. Current events, media and date-specific opening exceptions are upcoming. The content is provisional. The site is bound to loopback in local Go mode and Compose publishes only on loopback. All responses are marked `noindex`. The old private preview remains separate in the root Go command and on the server.
 
-## Legacy design previews
+## Retired legacy previews
 
-Three MVP previews for the cocktail bar in Los Cristianos. One Go server serves shared EN/ES content, local photos and separate A/B/C templates. A protected customer review is deployed; public release is pending photo rights and owner-approved details.
+The local A/B/C templates and styles were removed on 2026-12-13 at the user's request. The root Go command retains authentication and source content; `/` shows a plain retirement notice and `/preview/{variant}` returns 410. Source photos remain for private review. The deployed protected preview has not been changed.
 
-## Run
-
-```bash
-npm ci
-npm run css:build
-GODEBUG=goindex=0 go run .
-```
-
-Open <http://127.0.0.1:8080/> to compare designs, or go directly to `/preview/a`, `/preview/b` and `/preview/c`. Add `?lang=es` for Spanish. `ADDR=127.0.0.1:8090` changes the listener. The compiled `static/css/site.css` is included in the project, so Go runs without Node for ordinary previewing. The `GODEBUG` setting works around a broken standard-library index in the local Go installation; a healthy Go installation should run with `go run .`.
-
-## Structure
-
-- `main.go` — Go HTTP server, embedded files and security headers.
-- `content/en.json`, `content/es.json` — all visitor-facing content and photo metadata.
-- `templates/a.html`, `templates/b.html`, `templates/c.html` — separate visual variants.
-- `templates/index.html` — local comparison page.
-- `static/css/input.css` — Tailwind source and variant-specific styles; `site.css` is generated.
-- `static/js/site.js` — mobile navigation and gallery dialog.
-- `static/images/` — optimized authentic bar photos for private preview only.
+The new site's previous visual design was also removed. It now renders a neutral content skeleton with usable editing forms, pending HTML and styles from the user. Run `npm run css:build` to rebuild the legacy login's minimal stylesheet.
 
 ## Checks
 

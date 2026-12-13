@@ -1,6 +1,8 @@
 # Návrh architektury webu Bar El Infierno
 
 **Stav:** Pracovní směr schválen uživatelem pro implementaci · 12. 12. 2026
+**Aktualizace 13. 12. 2026:** Vizuální části tohoto dokumentu jsou překonané. Dosavadní návrhy byly zrušeny; nový vzhled vznikne z HTML se styly dodaného uživatelem. Technická architektura zůstává platná.
+
 **Doména:** `barelinfierno.es`
 
 ## 1. Zadání a výchozí stav

@@ -2,9 +2,9 @@
 
 Research date: 2026-12-11. This is a private design prototype. Public availability of an image is not permission to republish it.
 
-## Visual reference for the new site
+## Historical visual reference (cancelled 2026-12-13)
 
-On 2026-12-12 the user supplied nine desktop screenshots of a Czech Nocturne horror and shisha bar design. They are visual references. Business details, sample copy, character names and imagery in them are unverified for Bar El Infierno. The screenshots are conversation attachments and no copies are stored in the repository. See [DESIGN_PROPOSAL.md](DESIGN_PROPOSAL.md) for observations by image. The earlier Gemini share was not verified.
+On 2026-12-12 the user supplied nine desktop screenshots of a Czech Nocturne horror and shisha bar design. They are visual references. Business details, sample copy, character names and imagery in them are unverified for Bar El Infierno. The screenshots are conversation attachments and no copies are stored in the repository. This direction was cancelled; the next design awaits user-supplied HTML and styles. The earlier Gemini share was not verified.
 
 ## Business information
 

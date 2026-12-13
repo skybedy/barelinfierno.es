@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-13 — Reset grafických návrhů
+
+Uživatel požádal o odstranění všech dosavadních grafických návrhů a dodá HTML obsahující styly jako nový základ. Lokální varianty A/B/C i vzhled nové aplikace jsou zrušeny. Zachována je technická architektura, obsah, administrace a zdrojové fotografie. Nový vlastní design se před dodáním HTML nevytváří. Změna se nenasazuje na VPS a neruší ochranu historického zákaznického náhledu. Toto rozhodnutí nahrazuje předchozí schválení vizuálního směru.
+
 ## 2026-12-12 — Obsah inspirovaný screenshoty
 
 Po upozornění uživatele byl doplněn obsah odpovídající bohatosti referenční stránky. Úvod, představení baru, karty atmosféry a nápojový lístek používají původní ES/EN texty pro El Infierno. Pět názvů nápojů pochází z dřívějšího seznamu v `SOURCES.md`; ceny a složení zůstávají prázdné. Karty a texty se editují v administraci. Shisha, rezervace a konkrétní filmové postavy čekají na potvrzení, zda patří do skutečné nabídky baru.

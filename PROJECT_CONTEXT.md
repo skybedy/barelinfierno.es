@@ -1,6 +1,6 @@
 # Project context
 
-Bar El Infierno is a horror and steampunk themed cocktail bar at Calle El Coronel 8, Los Cristianos, Tenerife. The new goal is a responsive public site with a purpose-built editor for the bar. Spanish is the default language and English is edited independently. The user authorized implementation according to [ARCHITECTURE.md](ARCHITECTURE.md) and [DESIGN_PROPOSAL.md](DESIGN_PROPOSAL.md). The design proposal draws on the nine Nocturne screenshots supplied by the user. Business details and copy remain provisional.
+Bar El Infierno is a horror and steampunk themed cocktail bar at Calle El Coronel 8, Los Cristianos, Tenerife. The new goal is a responsive public site with a purpose-built editor for the bar. Spanish is the default language and English is edited independently. On 2026-12-13 the user cancelled all existing graphic designs. The next design will be based on HTML with styles supplied by the user; wait for that input. The Go/SQLite architecture and independent ES/EN content remain. Business details and copy remain provisional.
 
 The new application is in `cmd/elinfierno` and `internal/newsite`. It serves Spanish and English hero and section content from SQLite, with authenticated editing forms, visibility controls and basic SEO fields. Commit `d188d66` adds fuller ES/EN copy, known drink names without invented prices, editable feature cards, contact details and weekly opening hours. It is local and marked `noindex`. The current local preview runs through Compose on `127.0.0.1:8090`. The legacy app still lives at the root and remains deployed as the previously authorized protected preview. See [README.md](README.md) for running the new app.
 
@@ -8,7 +8,7 @@ Codex and Antigravity share the local project memory. See [TODO.md](TODO.md) for
 
 ## Legacy prototype
 
-The customer rejected A, B and C. The prototype remains in the workspace while the new project is being planned. Known deployment information below is historical.
+The customer rejected A, B and C. The local A/B/C templates, comparison design, styles and gallery/navigation JS were removed on 2026-12-13. Legacy preview routes now return 410 behind the existing authentication gate. The new app uses a neutral content skeleton; the database, editor and source photos remain. No server deployment was performed. Known deployment information below is historical.
 
 - **Stack:** Go `net/http` and `html/template`, embedded JSON content and assets, Tailwind CSS v4 compiled to a static stylesheet, minimal vanilla JS. No database or frontend framework.
 - **Routes:** `/` comparison page; `/preview/a` Horror Steampunk; `/preview/b` Neon Inferno; `/preview/c` Cabinet of Curiosities; `?lang=es` for Spanish (English default).
