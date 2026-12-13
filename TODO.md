@@ -2,18 +2,17 @@
 
 ## Předání mezi relacemi
 
-- **13. 12. 2026 — změna zadání.** Uživatel zrušil veškeré dosavadní grafické návrhy. Nový vzhled dodá jako HTML včetně stylů. Nepokračovat podle Nocturne ani navrhovat náhradní vzhled před dodáním HTML.
-- **Hotovo.** Lokální šablony A/B/C a jejich CSS/JS odstraněny, porovnávací stránka nahrazena prostým oznámením, staré trasy vracejí 410 za stávajícím přihlášením. Nový web má neutrální obsahovou kostru bez původních dekorací a značky. Go/SQLite, editace, samostatné ES/EN texty, fotografie a data zachovány.
-- **Provozní stav.** Na VPS se nic nenasazovalo; chráněný zákaznický náhled zůstává beze změny. Dříve spuštěný Compose může stále obsahovat předchozí obraz; v tomto kroku se nepřestavoval ani nerestartoval. Na výslovný pokyn uživatele jsou změny uloženy do místních commitů: odstranění návrhů v `b29a56b`, aktualizace projektové paměti v navazujícím dokumentačním commitu. Push ani nasazení nebyly provedeny.
-- **Kontroly.** `GODEBUG=goindex=0 go test ./...`, `npm run css:build` a `git diff --check` prošly. Diff zkontrolován.
-- **Další autorizovaný krok.** Po dodání HTML použít jeho strukturu a styly jako základ nového designu, napojit na existující obsah a administraci. Do té doby čekat na podklad.
+- **13. 12. 2026 — španělská předloha Bar El Infierno.** Dodaný export Gemini Canvas byl vyčištěn a rozdělen do `index.html`, `css/style.css` a `js/main.js`. Na žádost uživatele je jeho obsah přímo přeložený do španělštiny a značka přejmenována na Bar El Infierno. Obě místa s pražskou adresou a odkaz na mapu používají pracovní adresu Calle El Coronel 8, Los Cristianos, Tenerife z projektových podkladů. Ukázkové rezervace probíhají v prohlížeči.
+- **Provozní stav.** Statická předloha je samostatná. Nový web Go/SQLite má zatím neutrální obsahovou kostru. Změny ukládáme na větev `design/html-base`. Uživatel schválil push. Místní repozitář zatím nemá nastavený vzdálený repozitář. VPS ani místní Compose se neměnily.
+- **Kontroly.** Prošly `GODEBUG=goindex=0 go test ./...`, `npm run css:build`, kontrola formátování a `git diff --check`. Chromium ověřilo španělské rozhraní, odkaz na mapu, navigaci při šířkách 320 až 1280 px, přepínání nabídky, dialog, oba ukázkové formuláře a načtení závislostí.
+- **Další krok.** Předloha má sloužit jako základ vzhledu i obsahu. Napojení na Go/SQLite a samostatný obsah ES/EN čeká na zadání. Uživatel avizoval doplnění adresy. Uvedená pracovní adresa vychází z `SOURCES.md`. Kontaktní údaje zatím čekají na doplnění. Nabídka, ceny v CZK a otevírací doba pocházejí z ukázky.
 
 ## Architecture review
 
 - [x] Inspect the existing repository and prepare [the architecture proposal](ARCHITECTURE.md).
 - [x] User authorized implementation based on the architecture and visual proposal.
 - [x] Review all nine supplied reference screenshots and document the proposed visual direction in [DESIGN_PROPOSAL.md](DESIGN_PROPOSAL.md).
-- [ ] Nový vizuální základ: čeká se na HTML se styly od uživatele; předchozí směr zrušen 13. 12. 2026.
+- [x] Vyčistit dodaný HTML export a připravit samostatnou statickou předlohu.
 - [ ] Obtain the customer's logo, authoritative copy, drinks and prices, current hours, contact details and photo permissions.
 
 ## After architecture approval

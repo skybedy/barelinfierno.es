@@ -1,5 +1,13 @@
 # Decisions
 
+## 2026-12-13 — Přímý převod předlohy do španělštiny
+
+Uživatel určil dodaný export jako základ designu i obsahu. První převod zachovává strukturu a přímo překládá českou předlohu, přejmenovává bar a používá pracovní adresu z projektových podkladů. Ukázkové ceny zůstávají v českých korunách. Fiktivní kontakty původního baru byly odebrány.
+
+## 2026-12-13 — Samostatná statická předloha
+
+Podle zadání byl export Gemini Canvas vyčištěn a rozdělen do `index.html`, `css/style.css` a `js/main.js`. Předloha používá Tailwind CDN s dodanou konfigurací, Google Fonts, Font Awesome a SVG z exportu. Zachovává český ukázkový obsah a používá nativní dialog pro rezervaci. Formuláře simulují dokončení rezervace lokálně. Napojení na Go/SQLite zůstává samostatný krok.
+
 ## 2026-12-13 — Reset grafických návrhů
 
 Uživatel požádal o odstranění všech dosavadních grafických návrhů a dodá HTML obsahující styly jako nový základ. Lokální varianty A/B/C i vzhled nové aplikace jsou zrušeny. Zachována je technická architektura, obsah, administrace a zdrojové fotografie. Nový vlastní design se před dodáním HTML nevytváří. Změna se nenasazuje na VPS a neruší ochranu historického zákaznického náhledu. Toto rozhodnutí nahrazuje předchozí schválení vizuálního směru.

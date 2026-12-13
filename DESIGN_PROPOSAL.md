@@ -1,5 +1,5 @@
 # Vizuální základ Bar El Infierno
 
-**Stav k 13. 12. 2026:** Dosavadní grafické návrhy zrušeny na žádost uživatele.
+**Stav k 13. 12. 2026:** Dodaný export Gemini Canvas je připravený jako samostatná statická předloha.
 
-Nový design bude vycházet přímo z HTML se styly, které dodá uživatel. Do jeho dodání nevytvářet další vlastní grafický návrh ani nepokračovat podle screenshotů Nocturne. Technický základ Go/SQLite, administrace a oddělený ES/EN obsah zůstávají zachovány. Současné lokální zobrazení je pouze neutrální obsahová kostra.
+Podklad pro vzhled a obsah tvoří [index.html](index.html), [css/style.css](css/style.css) a [js/main.js](js/main.js). Předloha používá název Bar El Infierno, přímý španělský překlad českých textů a pracovní adresu v Los Cristianos. Aplikace Go/SQLite s administrací a samostatným ES/EN obsahem zatím používá neutrální obsahovou kostru.
