@@ -22,7 +22,7 @@ The new app currently covers the editable hero, SEO text, five editable sections
 
 ## Retired legacy previews
 
-The local A/B/C templates and styles were removed on 2026-12-13 at the user's request. The root Go command retains authentication and source content. The old routes `/preview/{variant}` return 410 after authentication. Source photos remain for private review. The deployed protected preview has not been changed.
+The local A/B/C templates and styles were removed on 2026-12-13 at the user's request. The root Go command retains authentication and source content. The old routes `/preview/{variant}` return 410 after authentication locally and on the VPS. Source photos remain for private review.
 
 The SQLite application at port 8090 renders a neutral content skeleton with usable editing forms. Run `npm run css:build` to rebuild the preview login's minimal stylesheet.
 
@@ -33,7 +33,7 @@ GODEBUG=goindex=0 go test ./...
 npm run css:build
 ```
 
-The local preview is bound to loopback by default and tagged `noindex`. A **password-protected private customer preview** is deployed on `https://barelinfierno.es/preview/a`, `/preview/b` and `/preview/c` by explicit owner authorization. A Go login form protects every preview and image; login details and the signing key are deliberately not stored in this repository. Do not remove authentication or make the preview public until photo rights and business details are confirmed. See [SOURCES.md](SOURCES.md) and [TODO.md](TODO.md).
+The local preview is bound to loopback by default and tagged `noindex`. A **password-protected private customer preview** of the bilingual design is deployed on `https://barelinfierno.es/` (Spanish) and `https://barelinfierno.es/en/` (English) by explicit owner authorization. A Go login form protects every page, asset and image; login details and the signing key are deliberately not stored in this repository. Do not remove authentication or make the preview public until photo rights and business details are confirmed. See [SOURCES.md](SOURCES.md) and [TODO.md](TODO.md).
 
 ## VPS preview
 

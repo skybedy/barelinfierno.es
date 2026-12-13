@@ -1,5 +1,9 @@
 # Decisions
 
+## 2026-12-13 — Nasazení chráněné dvojjazyčné předlohy na VPS
+
+Na výslovný pokyn uživatele byla na `https://barelinfierno.es/` (ES) a `https://barelinfierno.es/en/` (EN) přes SCP nasazena nová statická Linux binárka kořenového náhledového serveru (`/opt/barelinfierno-preview/barelinfierno-preview`, záloha předchozí verze `barelinfierno-preview.bak-20261213`). Stávající formulářové přihlášení (`PREVIEW_REQUIRE_AUTH=1`) a `noindex, nofollow` zůstávají beze změny aktivní; zrušené trasy `/preview/a`, `/preview/b` a `/preview/c` po přihlášení vracejí HTTP 410.
+
 ## 2026-12-13 — Dva jazyky a orientační ceny v eurech
 
 Chráněná předloha nabízí španělštinu na `/` a samostatný anglický obsah na `/en/`. Přepínač je v hlavičce obou stránek. Původní ukázkové ceny jsou přepočtené z CZK na EUR a zaokrouhlené na nejbližších 0,50 €. [Referenční kurz ECB z 11. 12. 2026](https://www.ecb.europa.eu/stats/exchange/eurofxref/shared/pdf/2026/12/20261211.pdf#page=1)
