@@ -109,8 +109,11 @@ func (a previewAuth) login(w http.ResponseWriter, r *http.Request) {
 
 func (a previewAuth) renderLogin(w http.ResponseWriter, next string, showError bool) {
 	language := "en"
-	if parsed, err := url.Parse(next); err == nil && parsed.Query().Get("lang") == "es" {
-		language = "es"
+	if parsed, err := url.Parse(next); err == nil {
+		lang := parsed.Query().Get("lang")
+		if parsed.Path == "/" && lang != "en" || parsed.Path != "/en/" && lang == "es" {
+			language = "es"
+		}
 	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	if err := a.template.Execute(w, loginPage{Content: a.contents[language], Next: next, Error: showError}); err != nil {
@@ -146,7 +149,10 @@ func safeNext(raw string) string {
 		return "/"
 	}
 	switch parsed.Path {
-	case "/", "/preview/a", "/preview/b", "/preview/c":
+	case "/en":
+		parsed.Path = "/en/"
+		return parsed.RequestURI()
+	case "/", "/en/", "/preview/a", "/preview/b", "/preview/c":
 		return parsed.RequestURI()
 	}
 	return "/"

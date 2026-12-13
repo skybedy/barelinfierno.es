@@ -14,7 +14,7 @@ import (
 	"time"
 )
 
-//go:embed index.html css/style.css js/main.js templates/login.html content/*.json static/css/* static/images/*
+//go:embed index.html en/index.html css/style.css js/main.js templates/login.html content/*.json static/css/* static/images/*
 var files embed.FS
 
 type Drink struct {
@@ -134,37 +134,14 @@ func newHandler() http.Handler {
 	if err != nil {
 		log.Fatal(err)
 	}
-	rawPage, err := files.ReadFile("index.html")
-	if err != nil {
-		log.Fatal(err)
-	}
-	page := string(rawPage)
-	// The standalone HTML has one inline script, the Tailwind configuration.
-	_, afterScriptTag, _ := strings.Cut(page, "<script>")
-	config, _, found := strings.Cut(afterScriptTag, "</script>")
-	if !found {
-		log.Fatal("missing inline Tailwind configuration in index.html")
-	}
-	configHash := sha256.Sum256([]byte(config))
-	designPolicy := strings.Join([]string{
-		"default-src 'self'",
-		"script-src 'self' https://cdn.tailwindcss.com 'sha256-" + base64.StdEncoding.EncodeToString(configHash[:]) + "'",
-		"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com",
-		"font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com",
-		"base-uri 'self'",
-		"object-src 'none'",
-	}, "; ")
 	staticFS, err := fs.Sub(files, "static")
 	if err != nil {
 		log.Fatal(err)
 	}
 	mux := http.NewServeMux()
 	mux.Handle("GET /static/", http.StripPrefix("/static/", http.FileServer(http.FS(staticFS))))
-	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("X-Robots-Tag", "noindex, nofollow")
-		w.Header().Set("Content-Security-Policy", designPolicy)
-		http.ServeContent(w, r, "index.html", time.Time{}, strings.NewReader(page))
-	})
+	mux.HandleFunc("GET /{$}", designPage("index.html"))
+	mux.HandleFunc("GET /en/{$}", designPage("en/index.html"))
 	for _, asset := range []string{"css/style.css", "js/main.js"} {
 		mux.HandleFunc("GET /"+asset, func(w http.ResponseWriter, r *http.Request) {
 			http.ServeFileFS(w, r, files, asset)
@@ -176,6 +153,34 @@ func newHandler() http.Handler {
 	})
 
 	return securityHeaders(previewGate(mux, contents, loginTemplate))
+}
+
+func designPage(path string) http.HandlerFunc {
+	rawPage, err := files.ReadFile(path)
+	if err != nil {
+		log.Fatal(err)
+	}
+	page := string(rawPage)
+	// The standalone HTML has one inline script, the Tailwind configuration.
+	_, afterScriptTag, open := strings.Cut(page, "<script>")
+	config, _, close := strings.Cut(afterScriptTag, "</script>")
+	if !open || !close {
+		log.Fatalf("missing inline Tailwind configuration in %s", path)
+	}
+	configHash := sha256.Sum256([]byte(config))
+	designPolicy := strings.Join([]string{
+		"default-src 'self'",
+		"script-src 'self' https://cdn.tailwindcss.com 'sha256-" + base64.StdEncoding.EncodeToString(configHash[:]) + "'",
+		"style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com",
+		"font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com",
+		"base-uri 'self'",
+		"object-src 'none'",
+	}, "; ")
+	return func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("X-Robots-Tag", "noindex, nofollow")
+		w.Header().Set("Content-Security-Policy", designPolicy)
+		http.ServeContent(w, r, "index.html", time.Time{}, strings.NewReader(page))
+	}
 }
 func securityHeaders(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

@@ -26,6 +26,17 @@ func TestPreviewRoutes(t *testing.T) {
 		t.Error("remote image URL found")
 	}
 
+	english := httptest.NewRecorder()
+	h.ServeHTTP(english, httptest.NewRequest(http.MethodGet, "/en/", nil))
+	if english.Code != http.StatusOK || english.Header().Get("X-Robots-Tag") != "noindex, nofollow" {
+		t.Fatalf("unexpected English preview response: %d", english.Code)
+	}
+	for _, want := range []string{`<html lang="en"`, "Book a table", "€9.00", `hreflang="es"`} {
+		if !strings.Contains(english.Body.String(), want) {
+			t.Errorf("English preview missing %q", want)
+		}
+	}
+
 	cases := []struct {
 		path        string
 		contentType string
